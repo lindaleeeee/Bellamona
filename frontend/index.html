@@ -423,6 +423,70 @@
     .p-fit ul { margin: 6px 0 0 18px; color: var(--muted) }
     .sim-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: #8a5a00; background: #fff5dc; border: 1px solid #f2dca4; border-radius: 99px; padding: 5px 12px; margin-top: 12px }
 
+    /* ── 3개월 프로그램 ── */
+    .soon-tag { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 800; color: var(--lav2); background: var(--card2); border-radius: 99px; padding: 5px 12px }
+    .programs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px }
+    .prog { background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px }
+    .prog-top { display: flex; gap: 12px; align-items: center }
+    .prog-ic { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; flex-shrink: 0 }
+    .prog-top b { display: block; font-size: 17px }
+    .prog-top span { font-size: 13px; color: var(--muted) }
+    .prog p { font-size: 14px; color: var(--muted); line-height: 1.6 }
+    .prog-chips { display: flex; flex-wrap: wrap; gap: 6px }
+    .prog-chips span { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 5px 10px }
+    .prog-price { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--bdr); padding-top: 14px }
+    .prog-price span { font-size: 13px; color: var(--muted) }
+    .prog-price b { font-size: 22px }
+    .reward { margin-top: 18px; display: flex; gap: 16px; align-items: flex-start; background: #fff7e8; border: 1px solid #f2dca4; border-radius: 22px; padding: 20px 22px }
+    .reward-ic { width: 44px; height: 44px; border-radius: 14px; background: #ffe6b0; color: #8a5a00; display: grid; place-items: center; flex-shrink: 0 }
+    .reward b { display: block; font-size: 16px; color: #6b4600; margin-bottom: 4px }
+    .reward p { font-size: 14px; color: #6b5528; line-height: 1.6 }
+    .reward small { display: block; margin-top: 6px; font-size: 12.5px; color: #8a6a2f }
+    .cmp-wrap { margin-top: 18px; background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 22px; overflow: hidden }
+    .cmp { width: 100%; border-collapse: collapse; font-size: 14px }
+    .cmp th, .cmp td { padding: 13px 16px; text-align: center; border-bottom: 1px solid var(--bdr) }
+    .cmp th:first-child, .cmp td:first-child { text-align: left }
+    .cmp thead th { background: var(--card2); font-size: 13px; color: var(--muted) }
+    .cmp thead th.pp { color: var(--lav2) }
+    .cmp tr:last-child td { border-bottom: 0 }
+    .cmp th:not(:first-child), .cmp td:not(:first-child) { white-space: nowrap; width: 1%; padding-left: 12px; padding-right: 12px }
+    #program h2, #evolve h2 { word-break: keep-all }
+    .cmp .y { color: var(--lav2); font-weight: 800 }
+    .cmp .n { color: #c3b8d6 }
+
+    /* ── AI 리포트가 정교해지는 과정 ── */
+    .evo-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 22px; flex-wrap: wrap }
+    .evo-tabs button { font: inherit; font-size: 15px; font-weight: 800; border: 1.5px solid var(--bdr); background: var(--surf); color: var(--muted); border-radius: 99px; padding: 10px 20px; cursor: pointer; min-height: 44px }
+    .evo-tabs button[aria-selected="true"] { background: var(--lav2); border-color: var(--lav2); color: #fff }
+    .evo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; align-items: start }
+    @media (max-width: 760px) { .evo { grid-template-columns: 1fr } }
+    .evo-side { background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 16px }
+    .evo-meter-l { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--muted); font-weight: 700 }
+    .evo-meter-l b { font-size: 26px; color: var(--text) }
+    .evo-bar { height: 10px; border-radius: 99px; background: var(--card2); overflow: hidden; margin-top: 8px }
+    .evo-bar i { display: block; height: 100%; width: 1%; border-radius: 99px; background: var(--lav2); transition: width .6s ease }
+    .evo-know { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0 }
+    .evo-know li { display: flex; gap: 10px; align-items: center; font-size: 14px; color: #b9aecd; transition: color .3s }
+    .evo-know li i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #d9cfea; flex-shrink: 0; display: grid; place-items: center; font-style: normal; font-size: 12px; color: transparent; transition: all .3s }
+    .evo-know li.on { color: var(--text); font-weight: 700 }
+    .evo-know li.on i { background: var(--lav2); border-color: var(--lav2); color: #fff }
+    .evo-change { background: var(--card2); border-radius: 16px; padding: 14px 16px }
+    .evo-change span { display: block; font-size: 12px; font-weight: 800; color: var(--lav2); margin-bottom: 4px }
+    .evo-change b { font-size: 15px }
+    .evo-card { background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 26px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 18px 40px rgba(45, 31, 78, .08) }
+    .evo-card-hd { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); font-weight: 700 }
+    .evo-card-hd b { color: var(--lav2); font-size: 12px; letter-spacing: .5px }
+    .evo-good { display: flex; gap: 10px; background: #eaf6ee; border-radius: 16px; padding: 13px 14px }
+    .evo-good i { width: 26px; height: 26px; border-radius: 50%; background: #2f7d4f; color: #fff; display: grid; place-items: center; flex-shrink: 0; font-style: normal; font-size: 14px; font-weight: 800 }
+    .evo-good span { display: block; font-size: 12px; font-weight: 800; color: #2f7d4f; margin-bottom: 2px }
+    .evo-good b { font-size: 15px; color: #1f4d32; line-height: 1.5 }
+    .evo-row span { display: block; font-size: 12.5px; font-weight: 800; color: var(--muted); margin-bottom: 4px }
+    .evo-row p { font-size: 15.5px; font-weight: 700; line-height: 1.55; color: var(--text) }
+    .evo-row + .evo-row { border-top: 1px solid var(--bdr); padding-top: 14px }
+    .evo-fade { animation: evoIn .35s ease }
+    @keyframes evoIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+    .evo-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px }
+
     /* ── 마지막 CTA / 푸터 ── */
     .final {
       text-align: center;
@@ -678,9 +742,9 @@
     <section class="alt" id="trial">
       <div class="wrap">
         <div class="sec-head">
-          <div class="eyebrow">FREE 7 DAYS</div>
-          <h2>첫 주는 행동 하나면 충분해요</h2>
-          <p>복잡한 기록 없이 무료로 7일. 하루에 한 번만 눌러도 "오늘 해냈다"는 경험부터 쌓아요.</p>
+          <div class="eyebrow">FIRST WEEK</div>
+          <h2>프로그램 첫 주는 행동 하나면 충분해요</h2>
+          <p>복잡한 기록 없이, 하루에 한 번만 눌러도 "오늘 해냈다"는 경험부터 쌓아요.</p>
         </div>
         <div class="trial">
           <div class="tday">
@@ -714,7 +778,111 @@
             <div class="win">일주일의 변화를 한눈에</div>
           </div>
         </div>
-        <p class="trial-note">카드 등록 없이 Google 계정으로 바로 시작해요.</p>
+        <p class="trial-note">기록과 오늘 점수는 무료로, 알림과 AI 리포트는 프로그램에서 받아요.</p>
+      </div>
+    </section>
+
+    <!-- 3개월 프로그램 -->
+    <section id="program">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">3-MONTH PROGRAM</div>
+          <h2>나에게 맞는 3개월 프로그램</h2>
+          <p>오늘 점수는 무료로 보고, 프로그램에서는 알림과 AI 리포트가 행동을 함께 바꿔 나가요.</p>
+          <span class="soon-tag">프로그램은 오픈 준비 중이에요</span>
+        </div>
+        <div class="programs">
+          <article class="prog">
+            <div class="prog-top">
+              <div class="prog-ic" style="background:#e8f1fd;color:#3d74a8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+              <div><b>직장인 프로그램</b><span>퇴근 후 지쳐도 꾸준히 하고 싶은 분</span></div>
+            </div>
+            <p>퇴근 시간, 야근, 회식처럼 직장인의 하루를 기준으로 패턴을 읽고, 바쁜 날에도 할 수 있는 행동 하나를 골라 드려요.</p>
+            <div class="prog-chips"><span style="background:#e8f1fd;color:#3d74a8">저녁 과식</span><span style="background:#e8f1fd;color:#3d74a8">야근 다음 날 운동</span><span style="background:#e8f1fd;color:#3d74a8">수면 리듬</span></div>
+            <div class="prog-price"><span>3개월</span><b>39,000원</b></div>
+          </article>
+          <article class="prog">
+            <div class="prog-top">
+              <div class="prog-ic" style="background:#fde8f1;color:#b8487a"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+              <div><b>임신준비 프로그램</b><span>몸을 미리 준비하고 싶은 예비 엄마</span></div>
+            </div>
+            <p>거르지 않는 식사, 충분한 잠, 영양제처럼 꾸준함이 중요한 습관을 매일 같은 시간에 알림으로 챙겨 드려요.</p>
+            <div class="prog-chips"><span style="background:#fde8f1;color:#b8487a">규칙적인 식사</span><span style="background:#fde8f1;color:#b8487a">수면 7시간</span><span style="background:#fde8f1;color:#b8487a">영양제 챙기기</span></div>
+            <div class="prog-price"><span>3개월</span><b>39,000원</b></div>
+          </article>
+          <article class="prog">
+            <div class="prog-top">
+              <div class="prog-ic" style="background:#e6f6ea;color:#3f8a57"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 0 16 0"/><path d="M8 10a4 4 0 0 1 8 0"/><circle cx="12" cy="5" r="1.5"/></svg></div>
+              <div><b>출산후관리 프로그램</b><span>출산 후 몸을 천천히 회복하고 싶은 분</span></div>
+            </div>
+            <p>아기 일정에 맞춰 짧게라도 챙길 수 있는 행동을 제안해요. 체중을 줄이는 것보다 끼니와 회복을 먼저 챙겨요.</p>
+            <div class="prog-chips"><span style="background:#e6f6ea;color:#3f8a57">끼니 거르지 않기</span><span style="background:#e6f6ea;color:#3f8a57">쪼개 자는 잠</span><span style="background:#e6f6ea;color:#3f8a57">가벼운 산책</span></div>
+            <div class="prog-price"><span>3개월</span><b>39,000원</b></div>
+          </article>
+        </div>
+
+        <div class="reward">
+          <div class="reward-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s4 1 6 1zM12 8c2-4 6-4 6-1s-4 1-6 1z"/></svg></div>
+          <div>
+            <b>80% 기록하면 완주 선물</b>
+            <p>90일 중 72일 이상 기록하면 제휴 센터 이용권을 드려요. 필라테스, 요가, 임산부 프로그램, 마사지 중에서 고를 수 있어요.</p>
+            <small>점수와 상관없이 기록한 날만 세요. 못 한 날도 "왜 못 했는지"를 남기면 기록한 날이에요. 제휴 센터 목록은 프로그램 오픈 때 안내해요.</small>
+          </div>
+        </div>
+
+        <div class="cmp-wrap">
+          <table class="cmp">
+            <thead><tr><th scope="col">받는 것</th><th scope="col">무료</th><th scope="col" class="pp">프로그램</th></tr></thead>
+            <tbody>
+              <tr><td>버튼으로 기록하기</td><td class="y">O</td><td class="y">O</td></tr>
+              <tr><td>오늘 점수, 못 한 이유 대시보드</td><td class="y">O</td><td class="y">O</td></tr>
+              <tr><td>시간 맞춰 오는 알림</td><td class="n">-</td><td class="y">O</td></tr>
+              <tr><td>AI 리포트 (잘한 점, 행동 패턴)</td><td class="n">-</td><td class="y">O</td></tr>
+              <tr><td>다음 행동 제안</td><td class="n">-</td><td class="y">O</td></tr>
+              <tr><td>완주 선물 (센터 이용권)</td><td class="n">-</td><td class="y">80% 기록 시</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 리포트가 정교해지는 과정 -->
+    <section class="alt" id="evolve">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">AI REPORT</div>
+          <h2>기록이 쌓일수록 리포트가 나를 더 잘 알아요</h2>
+          <p>하루에 네 번 버튼만 눌러도 기록이 쌓여요. 쌓인 만큼 리포트가 찾는 패턴이 깊어져요.</p>
+        </div>
+        <div class="evo-tabs" role="tablist" aria-label="기록 기간">
+          <button type="button" role="tab" aria-selected="false" data-i="0">1일</button>
+          <button type="button" role="tab" aria-selected="true" data-i="1">1주</button>
+          <button type="button" role="tab" aria-selected="false" data-i="2">1달</button>
+          <button type="button" role="tab" aria-selected="false" data-i="3">3달</button>
+        </div>
+        <div class="evo">
+          <div class="evo-side">
+            <div>
+              <div class="evo-meter-l"><span>리포트가 읽는 기록</span><b id="evo-n">28개</b></div>
+              <div class="evo-bar"><i id="evo-bar"></i></div>
+            </div>
+            <ul class="evo-know" id="evo-know">
+              <li><i>✓</i>오늘 하루 무엇을 먹고 얼마나 잤는지</li>
+              <li><i>✓</i>요일별, 시간대별 흐름</li>
+              <li><i>✓</i>잠, 식사, 운동 사이의 연결</li>
+              <li><i>✓</i>야근, 회식 같은 상황별 패턴</li>
+              <li><i>✓</i>나에게 맞는 루틴</li>
+            </ul>
+            <div class="evo-change"><span>이때 바뀌는 것</span><b id="evo-change">내 하루 흐름이 보이기 시작해요</b></div>
+          </div>
+          <div class="evo-card" id="evo-card">
+            <div class="evo-card-hd"><span id="evo-when">1주 차 리포트</span><b>AI REPORT</b></div>
+            <div class="evo-good"><i>✓</i><div><span>잘한 것</span><b id="evo-good"></b></div></div>
+            <div class="evo-row"><span>행동 패턴</span><p id="evo-pattern"></p></div>
+            <div class="evo-row"><span>다음에 해볼 행동</span><p id="evo-action"></p></div>
+          </div>
+        </div>
+        <p class="evo-note">직장인 프로그램을 예로 든 리포트예요. 실제 내용은 내 기록에 따라 달라지고, 체중 같은 결과를 약속하지 않아요.</p>
       </div>
     </section>
 
@@ -793,6 +961,35 @@
     </div>
   </footer>
 
+  <script>
+    // AI 리포트 단계 보기(예시 문장). 기록 수는 하루 4번(아침, 점심, 저녁, 운동) 체크인 기준.
+    (function () {
+      var S = [
+        { n: 4, when: '1일 차 리포트', know: 1, change: '기록하는 습관이 시작돼요', good: '7시간을 잤어요. 내일 컨디션의 바탕이 돼요.', pattern: '아직 하루치예요. 오늘은 저녁이 가장 무거운 끼니였어요.', action: '내일 저녁은 오늘보다 한 단계 가볍게 골라 보세요.' },
+        { n: 28, when: '1주 차 리포트', know: 2, change: '내 하루 흐름이 보이기 시작해요', good: '7일 중 6일 기록했어요. 못 한 날도 이유를 남겼어요.', pattern: '평일 저녁이 점심보다 무거운 편이에요. 특히 화요일과 목요일이 그래요.', action: '화요일 점심을 든든하게 먹고 저녁을 가볍게 해 보세요.' },
+        { n: 120, when: '1달 차 리포트', know: 4, change: '행동 하나가 습관으로 자리 잡아요', good: '4주 동안 영양제를 26일 챙겼어요.', pattern: '야근한 다음 날 운동을 쉬는 일이 많아요. 그날은 대부분 6시간 이하로 잔 날이었어요.', action: '야근한 날엔 운동 대신 집 앞 10분 걷기로 바꿔 보세요.' },
+        { n: 360, when: '3달 차 리포트', know: 5, change: '나에게 맞는 루틴이 생겨요', good: '야근한 다음 날에도 걷기를 이어간 주가 많아졌어요.', pattern: '회식 다음 날 점심을 가볍게 먹고 일찍 잔 주에 컨디션이 가장 좋았어요.', action: '이 루틴을 다음 달에도 이어가요. 회식이 잡히면 전날 알려드릴게요.' }
+      ];
+      var tabs = document.querySelectorAll('.evo-tabs button');
+      var know = document.querySelectorAll('#evo-know li');
+      function show(i) {
+        var s = S[i];
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-i') === String(i))); });
+        document.getElementById('evo-n').textContent = s.n + '개';
+        document.getElementById('evo-bar').style.width = Math.max(2, Math.round(s.n / 360 * 100)) + '%';
+        know.forEach(function (li, k) { li.classList.toggle('on', k < s.know); });
+        document.getElementById('evo-change').textContent = s.change;
+        document.getElementById('evo-when').textContent = s.when;
+        document.getElementById('evo-good').textContent = s.good;
+        document.getElementById('evo-pattern').textContent = s.pattern;
+        document.getElementById('evo-action').textContent = s.action;
+        var card = document.getElementById('evo-card');
+        card.classList.remove('evo-fade'); void card.offsetWidth; card.classList.add('evo-fade');
+      }
+      tabs.forEach(function (t) { t.addEventListener('click', function () { show(Number(t.getAttribute('data-i'))); }); });
+      if (document.getElementById('evo-card')) show(1);
+    })();
+  </script>
   <script>
     // 이미 로그인한 적이 있으면(저장된 토큰이 있으면) 버튼을 "앱 열기"로 바꾼다. 실제 인증은 앱에서 서버가 확인한다.
     try {
