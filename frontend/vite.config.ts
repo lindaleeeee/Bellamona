@@ -14,7 +14,7 @@ import { snapshotRecipeSheet } from './tools/snapshot_recipe_sheet.mjs';
 // 배포(Vercel)는 rewrites에 의존하지 않는다: `/`에 실제 파일(index.html)이 있으면 rewrite보다 파일이 우선이라
 // 설정이 먹지 않았다. 대신 빌드할 때 앱 주소마다 app.html의 복사본(login.html, home.html ...)을 만들어 둔다.
 // vercel.json의 cleanUrls가 /login → login.html 로 연결한다.
-const APP_ROUTES = ['/login', '/onboarding', '/home', '/dashboard', '/recipes', '/mypage', '/meal', '/exercise', '/mind', '/nutrition'];
+const APP_ROUTES = ['/login', '/onboarding', '/home', '/dashboard', '/recipes', '/program', '/mypage', '/meal', '/exercise', '/mind', '/nutrition'];
 
 function bellamonaRoutes(): Plugin {
     // 개발/preview 서버: 앱 주소를 app.html로 보낸다.

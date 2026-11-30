@@ -1472,6 +1472,61 @@
     #ci-banner { position: absolute; top: 60px; left: 12px; right: 12px; z-index: 990; border: 0; border-radius: 18px; background: rgba(255, 255, 255, .97); box-shadow: 0 10px 30px rgba(40, 24, 80, .18); padding: 14px 16px; display: none; gap: 12px; align-items: center; text-align: left; font: inherit; color: var(--text); cursor: pointer; }
     #ci-banner.show { display: flex; animation: ciSlide .35s ease-out; }
 
+    .nh-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px }
+    .nh-slot { border: 1.5px solid var(--bdr); background: var(--surf); border-radius: 14px; padding: 10px 4px; font: inherit; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; justify-content: center }
+    .nh-slot b { font-size: 13px; font-weight: 800 }
+    .nh-slot small { font-size: 10.5px; color: var(--muted); font-weight: 600 }
+    .nh-slot.on { border-color: var(--accent); background: var(--card2) }
+    .nh-slot.on small { color: var(--accent) }
+    /* 프로그램 탭 */
+    .pg-intro { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px }
+    .pg-intro b { font-size: 17px; font-weight: 800 }
+    .pg-intro span { font-size: 13px; color: var(--muted); line-height: 1.55 }
+    .pg-card { position: relative; overflow: hidden; width: 100%; text-align: left; border: 1px solid var(--bdr); background: var(--surf); border-radius: 20px; padding: 18px 16px 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; font: inherit; color: var(--text) }
+    .pg-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--pg-accent) }
+    .pg-top { display: flex; gap: 12px; align-items: center }
+    .pg-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0 }
+    .pg-nm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px }
+    .pg-nm b { font-size: 15.5px; font-weight: 800 }
+    .pg-nm small { font-size: 12px; color: var(--muted) }
+    .pg-badge { font-size: 11px; font-weight: 800; color: #fff; background: var(--accent); border-radius: 999px; padding: 4px 9px; flex-shrink: 0 }
+    .pg-tags { display: flex; flex-wrap: wrap; gap: 6px }
+    .pg-tags span { font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 5px 10px }
+    .pg-price { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px dashed var(--bdr); padding-top: 12px }
+    .pg-price small { font-size: 12.5px; color: var(--muted); font-weight: 600 }
+    .pg-price b { font-size: 18px; font-weight: 800 }
+    .pg-gift { background: #fff6e6; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px }
+    .pg-gift b { font-size: 14px; color: #8a5a00 }
+    .pg-gift span { font-size: 12.5px; color: #6b5528; line-height: 1.55 }
+    .pg-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px }
+    .pg-head b { display: block; font-size: 18px; font-weight: 800 }
+    .pg-head small { font-size: 12px; color: var(--muted) }
+    .pg-back { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--bdr); background: var(--surf); color: var(--text); display: grid; place-items: center; cursor: pointer; flex-shrink: 0 }
+    .pg-pitch { border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px }
+    .pg-pitch small { font-size: 12.5px; font-weight: 800 }
+    .pg-pitch b { font-size: 14.5px; font-weight: 700; line-height: 1.55 }
+    .pg-box { margin-bottom: 12px }
+    .pg-bt { font-size: 14px; font-weight: 800; margin-bottom: 10px }
+    .pg-cmp { width: 100%; border-collapse: collapse; font-size: 12.5px }
+    .pg-cmp th, .pg-cmp td { padding: 8px 6px; border-bottom: 1px solid var(--bdr); text-align: center }
+    .pg-cmp th:first-child, .pg-cmp td:first-child { text-align: left }
+    .pg-cmp th { font-size: 11.5px; color: var(--muted); font-weight: 700 }
+    .pg-cmp th.pp { color: var(--accent) }
+    .pg-cmp td.pp { background: var(--card2) }
+    .pg-cmp tr:last-child td { border-bottom: 0 }
+    .pg-cmp .y { color: var(--accent); font-weight: 800 }
+    .pg-cmp .n { color: #c3b8d6 }
+    .pg-st { display: flex; gap: 12px; padding: 8px 0 }
+    .pg-st span { width: 36px; flex-shrink: 0; font-size: 12px; font-weight: 800; color: var(--accent); padding-top: 2px }
+    .pg-st p { font-size: 13.5px; font-weight: 600; line-height: 1.55 }
+    .pg-note { font-size: 12px; color: var(--muted); line-height: 1.55; margin-bottom: 12px }
+    .pg-cta { width: 100%; min-height: 52px; font-size: 15px }
+    .pg-sub { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 6px }
+    .pg-done { background: var(--card2); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center }
+    .pg-done b { font-size: 15px; color: var(--accent) }
+    .pg-done span { font-size: 12.5px; color: var(--muted) }
+    .pg-done button { margin-top: 6px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer }
+
     #rec-alarm { position: absolute; top: 60px; left: 12px; right: 12px; z-index: 991; border-radius: 18px; background: rgba(255, 255, 255, .98); box-shadow: 0 10px 30px rgba(40, 24, 80, .2); padding: 14px 14px 12px; display: none; flex-direction: column; gap: 10px; color: var(--text) }
     #rec-alarm.show { display: flex; animation: ciSlide .35s ease-out }
     .rec-top { display: flex; gap: 10px; align-items: center }
@@ -1885,7 +1940,7 @@
 
           <!-- 끼니 기록 -->
           <section class="card list-card">
-            <div class="sec-title">오늘 먹은 것 <small style="font-weight:500;color:var(--muted);font-size:12px">끼니를 누르면 음식 검색</small></div>
+            <div class="sec-title">오늘 먹은 것 <small style="font-weight:500;color:var(--muted);font-size:12px">끼니를 누르면 칼로리 구간만 골라 기록</small></div>
             <div id="h-meal-list"></div>
           </section>
 
@@ -1905,6 +1960,7 @@
           <!-- 다른 기록 -->
           <section class="card">
             <div class="sec-title">직접 기록하기</div>
+            <div class="nh-slots" id="nh-slots"></div>
             <div class="quick-grid">
               <button class="quick" onclick="goH('growth')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>운동</span><small id="hq-gro">기록하기</small></button>
               <button class="quick" onclick="goH('cortisol')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>수면·일기</span><small id="hq-cor">기록하기</small></button>
@@ -2045,6 +2101,17 @@
       </div>
 
       <!-- ════ DIET ════ -->
+      <!-- ════ PROGRAM ════ -->
+      <div class="scr" id="s-program">
+        <div class="rcp-head">
+          <div>
+            <div class="serif rcp-title">프로그램</div>
+            <div class="rcp-count">3개월 동안 행동을 함께 바꿔요</div>
+          </div>
+        </div>
+        <div class="sc" style="padding-top:12px"><div id="pg-root"></div></div>
+      </div>
+
       <div class="scr" id="s-diet">
         <div class="rcp-head">
           <div>
@@ -2217,6 +2284,11 @@
           <path d="M7 2v20" />
           <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7" />
         </svg><span>레시피</span></div>
+      <div class="ni" onclick="navTo(this,'s-program')" id="nav-program"><svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
+          <path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6" />
+        </svg><span>프로그램</span></div>
       <div class="ni" onclick="navTo(this,'s-profile')" id="nav-profile"><svg viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -2675,6 +2747,7 @@
   <script src="/js/checkin.js"></script>
   <script src="/js/period.js"></script>
   <script src="/js/recovery.js"></script>
+  <script src="/js/program.js"></script>
   <script src="/js/data-foods.js"></script>
   <script src="/js/data-foods-basic.js"></script>
   <script src="/js/data-foods-extra.js"></script>
@@ -2868,7 +2941,7 @@
     // 브라우저 뒤로/앞으로가기(popstate)는 location.pathname만 보고 화면을 복원한다.
     // 로그인 여부(_authed)는 서버가 인정한 세션(restoreFromServer 성공)일 때만 true —
     // localStorage의 S.loggedIn은 신뢰하지 않는다. (서버 API는 별도로 토큰을 검사하므로 이건 화면 접근 UX용)
-    const ROUTE_TO_SCREEN = { '/login': 's-login', '/onboarding': 's-onboard', '/home': 's-home', '/dashboard': 's-dash', '/recipes': 's-diet', '/mypage': 's-profile' };
+    const ROUTE_TO_SCREEN = { '/login': 's-login', '/onboarding': 's-onboard', '/home': 's-home', '/dashboard': 's-dash', '/recipes': 's-diet', '/program': 's-program', '/mypage': 's-profile' };
     const ROUTE_TO_HORMONE = { '/meal': 'insulin', '/exercise': 'growth', '/mind': 'cortisol', '/nutrition': 'oxytocin' };
     const SCREEN_TO_ROUTE = Object.fromEntries(Object.entries(ROUTE_TO_SCREEN).map(([p, id]) => [id, p]));
     const HORMONE_TO_ROUTE = Object.fromEntries(Object.entries(ROUTE_TO_HORMONE).map(([p, id]) => [id, p]));
@@ -2983,9 +3056,9 @@
       if (id === 's-home' || id === 's-profile') renderGuestBanner();
       // popstate로 온 이동은 주소가 이미 맞다. 다만 가드가 다른 화면으로 돌려보낸 경우엔 주소도 고친다.
       if (!_skipPush || redirected) _syncUrl(id);
-      const navMap = { 's-home': 'nav-home', 's-dash': 'nav-dash', 's-diet': 'nav-diet', 's-profile': 'nav-profile' };
+      const navMap = { 's-home': 'nav-home', 's-dash': 'nav-dash', 's-diet': 'nav-diet', 's-program': 'nav-program', 's-profile': 'nav-profile' };
       if (navMap[id]) { document.querySelectorAll('.ni').forEach(n => n.classList.remove('on')); document.getElementById(navMap[id])?.classList.add('on'); }
-      if (id === 's-dash') renderDash(); if (id === 's-diet') renderRecipes(); updateHome(); updateProfileHeader();
+      if (id === 's-dash') renderDash(); if (id === 's-diet') renderRecipes(); if (id === 's-program' && typeof renderProgram === 'function') renderProgram(); updateHome(); updateProfileHeader();
       if (id === 's-profile' && typeof renderMyCi === 'function') renderMyCi().catch(e => console.error('[renderMyCi]', e));
     }
     function navTo(el, id) {
@@ -3373,12 +3446,28 @@
         const m = S.meals.find(x => x.label === label);
         const done = m && (m.text || m.kcal != null);
         const what = done ? esc((m.foods && m.foods.length ? m.foods.map(f => f.n || f.name).filter(Boolean).join(', ') : m.text) || '') : '';
-        return `<button class="meal-row${done ? ' done' : ''}" onclick="quickMeal('${label}')">
+        const slot = !done && typeof openCheckin === 'function' ? ({ '아침': 'morning', '점심': 'lunch', '저녁': 'dinner' })[label] : null;
+        const act = slot ? `openCheckin('${slot}', false)` : `quickMeal('${label}')`;
+        return `<button class="meal-row${done ? ' done' : ''}" onclick="${act}">
           <span class="meal-label">${label}</span>
           <span class="meal-what">${done ? what : '아직 기록 안 했어요'}</span>
           ${done ? `<span class="meal-kcal${m.kcal != null ? '' : ' muted'}">${m.kcal != null ? m.kcal.toLocaleString() + ' kcal' : '기록함'}</span>` : '<span class="meal-add">+ 기록</span>'}
         </button>`;
       }).join('');
+      renderHomeSlots();
+    }
+    // 직접 기록하기: 알림을 기다리지 않고 바로 아침, 점심, 저녁, 운동을 버튼으로 기록한다(칼로리 구간 선택이 기본)
+    function renderHomeSlots() {
+      const box = document.getElementById('nh-slots'); if (!box || typeof ciDone !== 'function') return;
+      const items = [['morning', '수면, 아침'], ['lunch', '점심'], ['dinner', '저녁'], ['workout', '운동']];
+      box.innerHTML = items.map(([k, l]) => { const d = ciDone(k); return `<button type="button" class="nh-slot${d ? ' on' : ''}" onclick="homeSlot('${k}')"><b>${l}</b><small>${d ? '기록했어요' : '눌러서 기록'}</small></button>`; }).join('');
+    }
+    function homeSlot(k) {
+      const done = typeof ciDone === 'function' && ciDone(k);
+      // 이미 기록한 끼니는 음식 상세를 고치는 창으로(구간 기록으로 덮어쓰지 않게), 운동은 운동 화면으로
+      if (done && (k === 'lunch' || k === 'dinner')) return quickMeal(k === 'lunch' ? '점심' : '저녁');
+      if (done && k === 'workout') return goH('growth');
+      openCheckin(k, false);
     }
     function renderHomeQuick() {
       const st = (id, p, doneText) => { const e = document.getElementById(id); if (!e) return; e.textContent = p > 0 ? doneText : '기록하기'; e.classList.toggle('on', p > 0); };
