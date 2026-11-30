@@ -99,7 +99,7 @@
     @media (max-width: 600px) { section { padding-block: 60px } }
 
     /* 프로그램 */
-    .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px }
+    .svc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px }
     .svc-item { background: var(--surf); border-radius: 28px; padding: 30px 28px 26px; display: flex; flex-direction: column; gap: 14px; transition: transform .25s, box-shadow .25s }
     .svc-item:hover { transform: translateY(-4px); box-shadow: 0 22px 46px rgba(45, 31, 78, .1) }
     .svc-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center }
@@ -111,7 +111,9 @@
     .svc-foot span { font-size: 13px; color: var(--muted); font-weight: 600 }
     .svc-foot b { font-family: var(--serif); font-size: 26px; font-weight: 600 }
     .svc-foot b small { font-size: 14px; margin-left: 2px }
-    @media (max-width: 900px) { .svc { grid-template-columns: 1fr } }
+    @media (max-width: 1100px) { .svc { grid-template-columns: repeat(2, 1fr) } }
+    @media (max-width: 600px) { .svc { grid-template-columns: 1fr } }
+    .svc-item .link-arr { margin-top: 4px; cursor: pointer; background: none; border: 0; font: inherit; padding: 0; color: var(--text) }
     .cmp-wrap { margin-top: 24px; background: var(--surf); border-radius: 24px; overflow: hidden }
     .cmp { width: 100%; border-collapse: collapse; font-size: 14.5px }
     .cmp th, .cmp td { padding: 15px 20px; text-align: center; border-bottom: 1px solid var(--bdr) }
@@ -123,6 +125,41 @@
     .cmp tr:last-child td { border-bottom: 0 }
     .cmp .y { color: var(--lav2); font-weight: 800 }
     .cmp .n { color: #c9bfdb }
+
+
+    /* ── 프로그램별 하루 루틴 ── */
+    .rt-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 26px }
+    .rt-tabs button { font: inherit; font-size: 15px; font-weight: 700; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--bdr); background: var(--surf); color: var(--muted); cursor: pointer; transition: all .2s }
+    .rt-tabs button[aria-selected="true"] { background: var(--deep); border-color: var(--deep); color: #fff }
+    .rt-panel { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: start }
+    @media (max-width: 900px) { .rt-panel { grid-template-columns: 1fr } }
+    .rt-card { background: var(--surf); border-radius: 28px; padding: 26px 24px }
+    .rt-card h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; margin-bottom: 4px }
+    .rt-card > p { font-size: 14px; color: var(--muted); margin-bottom: 18px }
+    .rt-time { position: relative; display: flex; flex-direction: column; gap: 14px }
+    .rt-time::before { content: ''; position: absolute; left: 27px; top: 10px; bottom: 10px; width: 2px; background: var(--card2) }
+    .rt-row { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start }
+    .rt-clock { width: 56px; height: 34px; border-radius: 99px; background: var(--rt-tint); color: var(--rt-ink); display: grid; place-items: center; font-size: 13px; font-weight: 800; position: relative; z-index: 1 }
+    .rt-q { background: var(--bg); border-radius: 18px; padding: 12px 14px }
+    .rt-q b { display: block; font-size: 14.5px; margin-bottom: 8px }
+    .rt-q b small { font-size: 12px; color: var(--muted); font-weight: 600; margin-right: 6px }
+    .rt-opts { display: flex; flex-wrap: wrap; gap: 6px }
+    .rt-opts span { font-size: 12.5px; font-weight: 600; background: var(--surf); border: 1px solid var(--bdr); border-radius: 99px; padding: 5px 11px }
+    .rt-opts span:first-child { background: var(--rt-ink); border-color: var(--rt-ink); color: #fff }
+    .rt-side { display: flex; flex-direction: column; gap: 16px }
+    .rt-focus { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px }
+    .rt-focus span { font-size: 12.5px; font-weight: 700; background: var(--rt-tint); color: var(--rt-ink); border-radius: 99px; padding: 6px 12px }
+    .rt-habit { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--bdr) }
+    .rt-habit:first-of-type { border-top: 0; padding-top: 4px }
+    .rt-hic { min-width: 40px; height: 36px; padding: 0 8px; white-space: nowrap; border-radius: 12px; background: var(--rt-tint); color: var(--rt-ink); display: grid; place-items: center; flex-shrink: 0; font-size: 13px; font-weight: 800 }
+    .rt-habit b { display: block; font-size: 15px; line-height: 1.45 }
+    .rt-habit span { font-size: 13px; color: var(--muted) }
+    .rt-good { display: flex; gap: 12px; background: #eaf6ee; border-radius: 22px; padding: 16px 18px }
+    .rt-good i { width: 30px; height: 30px; border-radius: 50%; background: #2f7d4f; color: #fff; display: grid; place-items: center; flex-shrink: 0; font-style: normal; font-weight: 800 }
+    .rt-good small { display: block; font-size: 12px; font-weight: 800; color: #2f7d4f; margin-bottom: 2px }
+    .rt-good b { font-size: 15px; color: #1f4d32; line-height: 1.5 }
+    .rt-fade { animation: rtIn .35s ease }
+    @keyframes rtIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
 
     /* 기록이 쌓이는 과정 */
     .grow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch }
@@ -305,23 +342,34 @@
         <div class="svc">
           <article class="svc-item">
             <div class="svc-ic" style="background:#e8f1fd;color:#3d74a8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
-            <h3>직장인 프로그램</h3>
+            <h3 data-k="work">직장인 프로그램</h3>
             <p>퇴근 시간, 야근, 회식처럼 직장인의 하루를 기준으로 패턴을 읽고, 바쁜 날에도 할 수 있는 행동 하나를 골라 드려요.</p>
             <div class="svc-tags"><span>저녁 과식</span><span>야근 다음 날 운동</span><span>수면 리듬</span></div>
+            <button type="button" class="link-arr js-routine"><i>→</i>하루 루틴 보기</button>
             <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
           </article>
           <article class="svc-item">
             <div class="svc-ic" style="background:#fde8f1;color:#b8487a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
-            <h3>임신준비 프로그램</h3>
+            <h3 data-k="prep">임신준비 프로그램</h3>
             <p>거르지 않는 식사, 충분한 잠, 영양제처럼 꾸준함이 중요한 습관을 매일 같은 시간에 알림으로 챙겨 드려요.</p>
             <div class="svc-tags"><span>규칙적인 식사</span><span>수면 7시간</span><span>영양제 챙기기</span></div>
+            <button type="button" class="link-arr js-routine"><i>→</i>하루 루틴 보기</button>
+            <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
+          </article>
+          <article class="svc-item">
+            <div class="svc-ic" style="background:#fff1df;color:#b8681f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M10 9.5h3.5a4.5 4.5 0 0 1 0 9H12v2.5M10 9.5V21"/></svg></div>
+            <h3 data-k="preg">출산준비 프로그램</h3>
+            <p>임신 기간의 컨디션에 맞춰 끼니, 물, 잠, 가벼운 움직임을 무리 없이 챙길 수 있게 도와드려요.</p>
+            <div class="svc-tags"><span>조금씩 자주 먹기</span><span>물 챙기기</span><span>편안한 잠</span></div>
+            <button type="button" class="link-arr js-routine"><i>→</i>하루 루틴 보기</button>
             <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
           </article>
           <article class="svc-item">
             <div class="svc-ic" style="background:#e6f6ea;color:#3f8a57"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 0 16 0"/><path d="M8 10a4 4 0 0 1 8 0"/><circle cx="12" cy="5" r="1.5"/></svg></div>
-            <h3>출산후관리 프로그램</h3>
+            <h3 data-k="post">출산후관리 프로그램</h3>
             <p>아기 일정에 맞춰 짧게라도 챙길 수 있는 행동을 제안해요. 체중보다 끼니와 회복을 먼저 챙겨요.</p>
             <div class="svc-tags"><span>끼니 거르지 않기</span><span>쪼개 자는 잠</span><span>가벼운 산책</span></div>
+            <button type="button" class="link-arr js-routine"><i>→</i>하루 루틴 보기</button>
             <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
           </article>
         </div>
@@ -340,6 +388,26 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- 프로그램별 하루 루틴 -->
+    <section class="tint" id="routine">
+      <div class="wrap">
+        <div class="shead center">
+          <div>
+            <div class="kicker">DAILY ROUTINE</div>
+            <h2>프로그램마다<br><em class="acc">하루 루틴</em>과 제안하는 습관이 달라요</h2>
+            <p>같은 체크인도 나의 상황에 맞는 질문으로 오고, AI가 제안하는 습관도 그 루틴에 맞춰져요.</p>
+          </div>
+        </div>
+        <div class="rt-tabs" role="tablist" aria-label="프로그램 고르기">
+          <button type="button" role="tab" aria-selected="true" data-k="work">직장인</button>
+          <button type="button" role="tab" aria-selected="false" data-k="prep">임신준비</button>
+          <button type="button" role="tab" aria-selected="false" data-k="preg">출산준비</button>
+          <button type="button" role="tab" aria-selected="false" data-k="post">출산후관리</button>
+        </div>
+        <div class="rt-panel" id="rt-panel" aria-live="polite"></div>
       </div>
     </section>
 
@@ -562,6 +630,94 @@
     </div>
   </footer>
 
+  <script>
+    // 프로그램별 하루 루틴과 AI가 제안하는 습관(예시)
+    (function () {
+      var R = {
+        work: { name: '직장인 프로그램', tint: '#e8f1fd', ink: '#3d74a8', desc: '출근, 점심, 퇴근, 잠들기 전. 직장인의 하루에 맞춰 네 번 물어봐요.',
+          time: [
+            ['08:00', '출근 전', '어젯밤 잘 잤나요?', ['7시간 이상', '6시간쯤', '5시간 이하']],
+            ['12:30', '점심', '점심은 어느 정도 먹었나요?', ['약 600kcal', '약 300kcal', '약 900kcal 이상']],
+            ['19:30', '퇴근 후', '오늘 야근이나 회식이 있었나요?', ['없었어요', '야근했어요', '회식했어요']],
+            ['22:00', '자기 전', '오늘 몸을 움직였나요?', ['걷기 20분', '근력 운동', '못 했어요']]
+          ],
+          focus: ['저녁 과식', '야근 다음 날 운동', '수면 리듬'],
+          habits: [
+            ['운동', '야근한 날은 운동 대신 집 앞 10분 걷기', '야근 다음 날 운동을 쉬는 패턴이 보일 때'],
+            ['식사', '회식 다음 날 점심은 한 단계 가볍게', '회식 뒤 이틀 연속 과식하지 않도록'],
+            ['수면', '자기 전 휴대폰을 30분 일찍 내려놓기', '6시간 이하로 잔 날이 이어질 때']
+          ],
+          good: '야근한 날에도 10분 걷기를 지켰어요' },
+        prep: { name: '임신준비 프로그램', tint: '#fde8f1', ink: '#b8487a', desc: '규칙적인 식사, 잠, 영양제를 매일 같은 시간에 챙길 수 있게 물어봐요.',
+          time: [
+            ['07:30', '아침', '같은 시간에 일어났나요?', ['평소처럼', '늦게 일어났어요', '일찍 깼어요']],
+            ['08:30', '아침 식사', '아침 먹고 영양제 챙겼나요?', ['챙겼어요', '아침만 먹었어요', '둘 다 못 했어요']],
+            ['12:30', '점심', '점심을 거르지 않았나요?', ['든든하게', '가볍게', '걸렀어요']],
+            ['22:30', '잠들기 전', '잠들 준비를 시작했나요?', ['씻고 누웠어요', '조금 더 늦어요', '아직이에요']]
+          ],
+          focus: ['규칙적인 식사', '수면 7시간', '영양제 챙기기'],
+          habits: [
+            ['영양제', '영양제는 아침 식사 바로 뒤, 같은 자리에 두기', '아침을 거른 날 영양제도 놓칠 때'],
+            ['수면', '주말에도 평일과 같은 시간에 일어나기', '주말마다 기상 시간이 크게 밀릴 때'],
+            ['식사', '늦게 잔 다음 날은 아침부터 챙겨 먹기', '늦잠 잔 날 끼니를 거르는 패턴이 보일 때']
+          ],
+          good: '7일 중 6일, 같은 시간에 영양제를 챙겼어요' },
+        preg: { name: '출산준비 프로그램', tint: '#fff1df', ink: '#b8681f', desc: '그날의 컨디션을 먼저 묻고, 무리 없이 챙길 수 있는 것만 물어봐요.',
+          time: [
+            ['08:00', '아침', '오늘 컨디션은 어때요?', ['괜찮아요', '속이 불편해요', '많이 피곤해요']],
+            ['12:30', '점심', '조금이라도 먹었나요?', ['먹었어요', '조금 먹었어요', '못 먹었어요']],
+            ['15:30', '오후', '물을 챙겨 마셨나요?', ['3컵 이상', '1~2컵', '거의 못 마셨어요']],
+            ['21:30', '밤', '오늘 산책이나 스트레칭을 했나요?', ['15분 했어요', '조금 했어요', '쉬었어요']]
+          ],
+          focus: ['조금씩 자주 먹기', '물 챙기기', '편안한 잠'],
+          habits: [
+            ['식사', '속이 불편한 날은 한 번에 많이 말고 조금씩 자주 먹기', '컨디션이 나쁜 날 끼니를 거를 때'],
+            ['수분', '오후 3시에 물 한 컵 더 마시기', '오후에 물을 거의 못 마시는 날이 이어질 때'],
+            ['움직임', '담당의와 상의한 범위에서 저녁 15분 산책', '산책한 날 잠이 더 잘 오는 패턴이 보일 때']
+          ],
+          good: '속이 불편한 날에도 점심을 조금이라도 챙겼어요' },
+        post: { name: '출산후관리 프로그램', tint: '#e6f6ea', ink: '#3f8a57', desc: '정해진 시간 대신 아기 일정에 맞춰, 짧게 챙긴 것도 기록이 돼요.',
+          time: [
+            ['오전', '아기 첫 낮잠', '아기가 잘 때 나도 쉬었나요?', ['같이 쉬었어요', '집안일 했어요', '못 쉬었어요']],
+            ['점심', '끼니', '점심을 거르지 않았나요?', ['챙겨 먹었어요', '간단히 먹었어요', '걸렀어요']],
+            ['15:00', '오후 간식', '간식이나 물을 챙겼나요?', ['챙겼어요', '조금', '못 챙겼어요']],
+            ['밤', '하루 끝', '어젯밤 모두 합쳐 몇 시간 잤나요?', ['5시간 이상', '3~4시간', '3시간 이하']]
+          ],
+          focus: ['끼니 거르지 않기', '쪼개 자는 잠', '가벼운 산책'],
+          habits: [
+            ['휴식', '아기 낮잠 시간에 20분 같이 눕기', '낮에 쉬지 못한 날 밤에 더 지칠 때'],
+            ['식사', '오후 3시에 간식 하나 챙기기', '오후 간식을 챙긴 날 밤에 덜 허기질 때'],
+            ['움직임', '날 좋은 날 아기와 15분 산책', '산책한 주에 잠이 더 잘 오는 패턴이 보일 때']
+          ],
+          good: '잠을 쪼개 잔 날에도 점심을 거르지 않았어요' }
+      };
+      var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var panel = document.getElementById('rt-panel'); if (!panel) return;
+      var tabs = document.querySelectorAll('.rt-tabs button');
+      function show(k) {
+        var r = R[k] || R.work;
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.k === k)); });
+        panel.style.setProperty('--rt-tint', r.tint); panel.style.setProperty('--rt-ink', r.ink);
+        panel.innerHTML =
+          '<div class="rt-card"><h3>' + esc(r.name) + '의 하루</h3><p>' + esc(r.desc) + '</p><div class="rt-time">' +
+          r.time.map(function (x) { return '<div class="rt-row"><span class="rt-clock">' + esc(x[0]) + '</span><div class="rt-q"><b><small>' + esc(x[1]) + '</small>' + esc(x[2]) + '</b><div class="rt-opts">' + x[3].map(function (o) { return '<span>' + esc(o) + '</span>'; }).join('') + '</div></div></div>'; }).join('') +
+          '</div></div>' +
+          '<div class="rt-side"><div class="rt-card"><h3>AI가 제안하는 습관</h3><p>쌓인 기록에서 패턴을 찾으면 이런 습관을 하나씩 제안해요.</p>' +
+          r.habits.map(function (h) { return '<div class="rt-habit"><span class="rt-hic">' + esc(h[0]) + '</span><div><b>' + esc(h[1]) + '</b><span>' + esc(h[2]) + '</span></div></div>'; }).join('') +
+          '<div class="rt-focus">' + r.focus.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div></div>' +
+          '<div class="rt-good"><i>✓</i><div><small>리포트가 짚어 주는 잘한 점</small><b>' + esc(r.good) + '</b></div></div></div>';
+        panel.classList.remove('rt-fade'); void panel.offsetWidth; panel.classList.add('rt-fade');
+      }
+      tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.k); }); });
+      document.querySelectorAll('.js-routine').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var h = b.closest('.svc-item').querySelector('h3[data-k]'); show(h ? h.dataset.k : 'work');
+          document.getElementById('routine').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+      show('work');
+    })();
+  </script>
   <script>
     // 기록 점: 120칸 중 기록 수만큼 채운다(화면에 들어오면 차례로 채워짐). 완주 선물 고르기.
     (function () {
