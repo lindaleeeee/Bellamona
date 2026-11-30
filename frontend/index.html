@@ -12,437 +12,136 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
     rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
-      --bg: #f8f4ff;
+      --bg: #f6f2fb;
+      --bg2: #efe8f8;
       --surf: #ffffff;
-      --card2: #f3eeff;
-      --bdr: #e2d9f3;
-      --text: #2d1f4e;
-      --muted: #7d6c9c;
-      --sky: #7eceff;
-      --sky2: #5bb8f5;
+      --card2: #f1ebfa;
+      --bdr: #e6ddf2;
+      --text: #2a1d45;
+      --muted: #7a6b94;
       --lav: #b39ddb;
-      --lav2: #9575cd;
-      --rose: #f48fb1;
+      --lav2: #8e6fc9;
+      --deep: #2d1f4e;
+      --sky2: #5bb8f5;
       --rose2: #ec407a;
-      --ok: #66bb6a;
-      --grad: linear-gradient(135deg, var(--sky2), var(--lav2));
+      --serif: 'Noto Serif KR', 'Playfair Display', serif;
+      --sans: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0 }
+    html { scroll-behavior: smooth }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; word-break: keep-all }
+    a { color: inherit; text-decoration: none }
+    img { max-width: 100%; display: block }
+    .wrap { max-width: 1180px; margin: 0 auto; padding-inline: 24px }
+    @media (max-width: 600px) { .wrap { padding-inline: 16px } }
+    .serif { font-family: var(--serif) }
+    em.acc { font-style: normal; color: var(--lav2) }
+    em.it { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; color: var(--lav2) }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0
-    }
+    /* 버튼: 알약 + 동그란 화살표 */
+    .pill { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 20px 6px 6px; border-radius: 999px; font-weight: 700; font-size: 15px; transition: transform .2s, box-shadow .2s, background .2s; cursor: pointer; border: 0; font-family: inherit }
+    .pill:hover { transform: translateY(-2px) }
+    .pill .arr { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0 }
+    .pill-dark { background: var(--deep); color: #fff; box-shadow: 0 10px 24px rgba(45, 31, 78, .22) }
+    .pill-dark .arr { background: #c9b6f2; color: var(--deep) }
+    .pill-light { background: var(--surf); color: var(--text); box-shadow: 0 4px 14px rgba(45, 31, 78, .07) }
+    .pill-light .arr { background: var(--card2); color: var(--lav2) }
+    .pill-ghost { background: var(--bg2); color: var(--text); padding: 6px 22px }
+    .pill-sm { min-height: 40px; font-size: 13.5px; padding: 4px 16px 4px 4px }
+    .pill-sm .arr { width: 30px; height: 30px }
+    .link-arr { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--text) }
+    .link-arr i { width: 26px; height: 26px; border-radius: 50%; background: var(--surf); display: grid; place-items: center; box-shadow: 0 2px 8px rgba(45, 31, 78, .1); font-style: normal }
 
-    html {
-      scroll-behavior: smooth
-    }
+    /* 헤더 */
+    header { position: sticky; top: 0; z-index: 50; background: rgba(246, 242, 251, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px) }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 21px }
+    .logo i { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--sky2), var(--lav2)); display: grid; place-items: center }
+    .nav { display: flex; gap: 28px; font-size: 14.5px; font-weight: 600; color: var(--muted) }
+    .nav a:hover { color: var(--text) }
+    @media (max-width: 860px) { .nav { display: none } }
 
-    body {
-      font-family: 'Nunito', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased
-    }
+    /* 히어로 */
+    .hero { padding: 40px 0 36px }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center }
+    .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 5.2vw, 62px); line-height: 1.22; letter-spacing: -1px }
+    .hero .lead { margin-top: 22px; font-size: 16.5px; color: var(--muted); max-width: 470px }
+    .hero .cta { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap }
+    .hero-photo { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 5 / 4; background: var(--bg2) }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover }
+    .hero-float { position: absolute; left: 18px; bottom: 18px; right: 18px; max-width: 300px; background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); border-radius: 20px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 16px 36px rgba(45, 31, 78, .18) }
+    .hero-float .ok { width: 34px; height: 34px; border-radius: 50%; background: #2f7d4f; color: #fff; display: grid; place-items: center; flex-shrink: 0; font-weight: 800 }
+    .hero-float small { display: block; font-size: 11.5px; font-weight: 800; color: #2f7d4f }
+    .hero-float b { font-size: 14.5px }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 28px } .hero { padding-top: 20px } }
 
-    a {
-      color: inherit;
-      text-decoration: none
-    }
+    /* 숫자 카드 */
+    .stats { margin-top: 34px; background: var(--surf); border-radius: 28px; padding: 30px 34px; display: grid; grid-template-columns: repeat(4, auto) 1.4fr; gap: 28px; align-items: center }
+    .stat b { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -1px }
+    .stat b small { font-size: .55em; color: var(--lav2); margin-left: 2px }
+    .stat span { font-size: 13px; color: var(--muted); font-weight: 600 }
+    .stats p { font-size: 14px; color: var(--muted); border-left: 1px solid var(--bdr); padding-left: 24px }
+    @media (max-width: 960px) { .stats { grid-template-columns: repeat(2, 1fr); padding: 24px } .stats p { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px solid var(--bdr); padding-top: 16px } }
 
-    .serif {
-      font-family: 'Playfair Display', serif
-    }
+    /* 섹션 공통 */
+    section { padding-block: 84px }
+    section.tint { background: var(--bg2) }
+    .shead { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 36px; flex-wrap: wrap }
+    .shead.center { flex-direction: column; align-items: center; text-align: center }
+    .kicker { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--lav2); margin-bottom: 10px }
+    .shead h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 3.8vw, 44px); line-height: 1.28; letter-spacing: -.6px }
+    .shead p { margin-top: 12px; color: var(--muted); max-width: 520px }
+    @media (max-width: 600px) { section { padding-block: 60px } }
 
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding-inline: 20px
-    }
+    /* 프로그램 */
+    .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px }
+    .svc-item { background: var(--surf); border-radius: 28px; padding: 30px 28px 26px; display: flex; flex-direction: column; gap: 14px; transition: transform .25s, box-shadow .25s }
+    .svc-item:hover { transform: translateY(-4px); box-shadow: 0 22px 46px rgba(45, 31, 78, .1) }
+    .svc-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center }
+    .svc-item h3 { font-family: var(--serif); font-weight: 600; font-size: 23px; letter-spacing: -.3px }
+    .svc-item p { font-size: 14.5px; color: var(--muted) }
+    .svc-tags { display: flex; flex-wrap: wrap; gap: 6px }
+    .svc-tags span { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 99px; background: var(--card2); color: var(--lav2) }
+    .svc-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--bdr); display: flex; justify-content: space-between; align-items: baseline }
+    .svc-foot span { font-size: 13px; color: var(--muted); font-weight: 600 }
+    .svc-foot b { font-family: var(--serif); font-size: 26px; font-weight: 600 }
+    .svc-foot b small { font-size: 14px; margin-left: 2px }
+    @media (max-width: 900px) { .svc { grid-template-columns: 1fr } }
+    .cmp-wrap { margin-top: 24px; background: var(--surf); border-radius: 24px; overflow: hidden }
+    .cmp { width: 100%; border-collapse: collapse; font-size: 14.5px }
+    .cmp th, .cmp td { padding: 15px 20px; text-align: center; border-bottom: 1px solid var(--bdr) }
+    .cmp th:first-child, .cmp td:first-child { text-align: left }
+    .cmp th:not(:first-child), .cmp td:not(:first-child) { white-space: nowrap; width: 1%; padding-inline: 16px }
+    .cmp thead th { font-size: 13px; color: var(--muted); font-weight: 700 }
+    .cmp thead th.pp { background: var(--deep); color: #fff }
+    .cmp td.pcol { background: #f7f3fd }
+    .cmp tr:last-child td { border-bottom: 0 }
+    .cmp .y { color: var(--lav2); font-weight: 800 }
+    .cmp .n { color: #c9bfdb }
 
-    /* ── 상단 바 ── */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(248, 244, 255, .86);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--bdr)
-    }
-
-    .bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      font-weight: 700
-    }
-
-    .logo i {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: var(--grad);
-      display: grid;
-      place-items: center
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 0;
-      cursor: pointer;
-      font: inherit;
-      font-weight: 800;
-      border-radius: 14px;
-      padding: 12px 22px;
-      transition: transform .15s, box-shadow .15s
-    }
-
-    .btn:hover {
-      transform: translateY(-1px)
-    }
-
-    .btn-p {
-      background: var(--grad);
-      color: #fff;
-      box-shadow: 0 8px 22px rgba(149, 117, 205, .35)
-    }
-
-    .btn-o {
-      background: var(--surf);
-      color: var(--text);
-      border: 1.5px solid var(--bdr)
-    }
-
-    .btn-sm {
-      padding: 9px 16px;
-      font-size: 14px;
-      border-radius: 12px
-    }
-
-    /* ── 히어로 ── */
-    .hero {
-      padding-block: 64px 72px;
-      background: linear-gradient(160deg, #f0eaff 0%, #e8f4ff 55%, #fce4f0 100%)
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 40px;
-      align-items: center
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 2.4px;
-      font-weight: 800;
-      color: var(--lav2)
-    }
-
-    h1 {
-      font-family: 'Playfair Display', 'Nunito', serif;
-      font-size: clamp(34px, 5.4vw, 56px);
-      line-height: 1.15;
-      letter-spacing: -.5px;
-      margin: 14px 0 18px
-    }
-
-    h1 em {
-      font-style: normal;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent
-    }
-
-    .lead {
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 34em
-    }
-
-    .cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px
-    }
-
-    .note {
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--muted)
-    }
-
-    /* 폰 목업 */
-    .phone {
-      width: min(300px, 100%);
-      margin-inline: auto;
-      background: var(--bg);
-      border: 9px solid #c5b8e8;
-      border-radius: 40px;
-      box-shadow: 0 0 0 2px #b8a8e0, 0 34px 80px rgba(80, 60, 140, .25);
-      padding: 16px 14px 18px
-    }
-
-    .phone .cap {
-      font-size: 10px;
-      letter-spacing: 1.6px;
-      font-weight: 800;
-      color: var(--muted)
-    }
-
-    .phone h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 16px;
-      margin: 2px 0 12px
-    }
-
-    .mcard {
-      background: var(--surf);
-      border: 1.5px solid var(--bdr);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 10px
-    }
-
-    .ring-row {
-      display: flex;
-      align-items: center;
-      gap: 12px
-    }
-
-    .ring-row b {
-      font-size: 13px;
-      display: block
-    }
-
-    .ring-row span {
-      font-size: 11px;
-      color: var(--muted)
-    }
-
-    .chips {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px
-    }
-
-    .chip {
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 800
-    }
-
-    .chip small {
-      display: block;
-      font-weight: 600;
-      opacity: .75;
-      font-size: 10px
-    }
-
-    .c1 {
-      background: #e3f4ff;
-      color: #2b7fb5
-    }
-
-    .c2 {
-      background: #e6f6e7;
-      color: #3b8a40
-    }
-
-    .c3 {
-      background: #efe7fb;
-      color: #6e4fae
-    }
-
-    .c4 {
-      background: #fde6ef;
-      color: #c2336a
-    }
-
-    .mock-tag {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 12px
-    }
-
-    /* ── 섹션 공통 ── */
-    section {
-      padding-block: 72px
-    }
-
-    .sec-head {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 40px
-    }
-
-    .sec-head h2 {
-      font-family: 'Playfair Display', 'Nunito', serif;
-      font-size: clamp(26px, 3.6vw, 36px);
-      line-height: 1.25;
-      margin-top: 8px
-    }
-
-    .sec-head p {
-      color: var(--muted);
-      margin-top: 12px
-    }
-
-    .grid4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px
-    }
-
-    .grid3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px
-    }
-
-    .card {
-      background: var(--surf);
-      border: 1.5px solid var(--bdr);
-      border-radius: 22px;
-      padding: 24px 22px
-    }
-
-    .card .ic {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      margin-bottom: 14px
-    }
-
-    .card h3 {
-      font-size: 18px;
-      margin-bottom: 6px
-    }
-
-    .card p {
-      font-size: 14.5px;
-      color: var(--muted)
-    }
-
-    .alt {
-      background: var(--surf);
-      border-block: 1px solid var(--bdr)
-    }
-
-    .step {
-      text-align: center;
-      padding: 8px 12px
-    }
-
-    .step .n {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--grad);
-      color: #fff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 14px
-    }
-
-    .step h3 {
-      font-size: 17px;
-      margin-bottom: 4px
-    }
-
-    .step p {
-      font-size: 14.5px;
-      color: var(--muted)
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 8px
-    }
-
-    .tag {
-      background: var(--card2);
-      border: 1.5px solid var(--bdr);
-      border-radius: 99px;
-      padding: 8px 16px;
-      font-weight: 700;
-      font-size: 14px
-    }
-
-    /* ── 7일 무료 체험 흐름 ── */
-    .trial { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; counter-reset: day }
-    .tday { position: relative; background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 22px; padding: 22px 20px 20px }
-    .tday .when { display: inline-block; font-size: 12px; font-weight: 800; color: var(--lav2); background: var(--card2); border-radius: 99px; padding: 4px 11px; margin-bottom: 12px }
-    .tday h3 { font-size: 16.5px; margin-bottom: 6px; line-height: 1.4 }
-    .tday p { font-size: 14px; color: var(--muted) }
-    .tday .win { margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--text); background: #fff6fa; border: 1px dashed rgba(236, 64, 122, .35); border-radius: 12px; padding: 8px 10px }
-    .tday .win::before { content: '✓ '; color: var(--rose2) }
-    .trial-note { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 18px }
-
-    /* ── 가상 고객 인터뷰 ── */
-    .personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px }
-    .persona { background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px }
-    .p-top { display: flex; gap: 14px; align-items: center }
-    .p-av { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; flex-shrink: 0 }
-    .p-top b { display: block; font-size: 16.5px }
-    .p-top span { font-size: 13px; color: var(--muted) }
-    .p-life { font-size: 13.5px; color: var(--muted); background: var(--card2); border-radius: 14px; padding: 10px 12px }
-    .p-q { font-size: 12px; font-weight: 800; color: var(--lav2); margin-bottom: 4px }
-    .p-a { font-size: 14.5px; line-height: 1.6 }
-    .p-fit { border-top: 1px solid var(--bdr); padding-top: 14px; font-size: 14px }
-    .p-fit b { color: var(--lav2) }
-    .p-fit ul { margin: 6px 0 0 18px; color: var(--muted) }
-    .sim-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: #8a5a00; background: #fff5dc; border: 1px solid #f2dca4; border-radius: 99px; padding: 5px 12px; margin-top: 12px }
-
-    /* ── 기록이 쌓이는 과정(하루, 일주일, 한 달) ── */
-    #evolve h2, #program h2, #gift h2 { word-break: keep-all }
-    .grow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch }
-    .grow::before { content: ''; position: absolute; top: 34px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--card2), var(--lav), var(--lav2)); z-index: 0 }
-    .gcard { position: relative; z-index: 1; background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 28px; padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 30px rgba(45, 31, 78, .06); transition: transform .25s ease, box-shadow .25s ease }
-    .gcard:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(45, 31, 78, .12) }
-    .gcard.hero { background: #2d1f4e; border-color: #2d1f4e; color: #fff; box-shadow: 0 24px 60px rgba(76, 46, 140, .35) }
+    /* 기록이 쌓이는 과정 */
+    .grow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch }
+    .gcard { position: relative; z-index: 1; background: var(--surf); border-radius: 28px; padding: 26px 24px 22px; display: flex; flex-direction: column; gap: 16px; transition: transform .25s, box-shadow .25s }
+    .gcard:hover { transform: translateY(-4px); box-shadow: 0 22px 46px rgba(45, 31, 78, .1) }
+    .gcard.hero { background: var(--deep); color: #fff; box-shadow: 0 26px 60px rgba(76, 46, 140, .3) }
     .g-step { display: flex; align-items: center; gap: 10px }
-    .g-pin { width: 26px; height: 26px; border-radius: 50%; background: var(--surf); border: 2px solid var(--lav2); display: grid; place-items: center; flex-shrink: 0 }
-    .g-pin i { width: 10px; height: 10px; border-radius: 50%; background: var(--lav2) }
-    .gcard.hero .g-pin { background: #2d1f4e; border-color: #c9b6f2 }
+    .g-pin { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--lav2); display: grid; place-items: center }
+    .g-pin i { width: 9px; height: 9px; border-radius: 50%; background: var(--lav2) }
+    .gcard.hero .g-pin { border-color: #c9b6f2 }
     .gcard.hero .g-pin i { background: #c9b6f2 }
-    .g-step small { font-size: 11.5px; font-weight: 800; letter-spacing: 1.5px; color: var(--lav2) }
+    .g-step small { font-size: 11.5px; font-weight: 800; letter-spacing: 1.8px; color: var(--lav2) }
     .gcard.hero .g-step small { color: #c9b6f2 }
     .g-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
-    .g-title b { font-size: 26px; letter-spacing: -.5px }
-    .g-title span { font-size: 13px; font-weight: 800; color: var(--muted) }
+    .g-title b { font-family: var(--serif); font-weight: 600; font-size: 30px; letter-spacing: -.5px }
+    .g-title span { font-size: 13px; font-weight: 700; color: var(--muted) }
     .gcard.hero .g-title span { color: #c9b6f2 }
     .g-dots { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px }
-    .g-dots i { aspect-ratio: 1; border-radius: 50%; background: #ece4fa; transform: scale(.55); transition: transform .35s ease, background .35s ease }
+    .g-dots i { aspect-ratio: 1; border-radius: 50%; background: #ece4f7; transform: scale(.55); transition: transform .35s, background .35s }
     .gcard.hero .g-dots i { background: rgba(255, 255, 255, .12) }
     .g-dots i.on { background: var(--lav2); transform: scale(1) }
     .gcard.hero .g-dots i.on { background: #c9b6f2 }
@@ -450,8 +149,8 @@
     .g-know span { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 5px 10px; background: var(--card2); color: var(--lav2) }
     .gcard.hero .g-know span { background: rgba(201, 182, 242, .16); color: #e4d9fb }
     .g-rep { margin-top: auto; display: flex; flex-direction: column; gap: 8px }
-    .g-bub { border-radius: 16px; padding: 11px 13px; font-size: 13.5px; line-height: 1.5; font-weight: 700 }
-    .g-bub em { display: block; font-style: normal; font-size: 11px; font-weight: 800; margin-bottom: 3px; letter-spacing: .3px }
+    .g-bub { border-radius: 16px; padding: 11px 13px; font-size: 13.5px; line-height: 1.5; font-weight: 600 }
+    .g-bub em { display: block; font-style: normal; font-size: 11px; font-weight: 800; margin-bottom: 3px }
     .g-good { background: #eaf6ee; color: #1f4d32 }
     .g-good em { color: #2f7d4f }
     .g-next { background: var(--bg); color: var(--text) }
@@ -460,144 +159,90 @@
     .gcard.hero .g-good em { color: #8ee0ad }
     .gcard.hero .g-next { background: rgba(255, 255, 255, .08); color: #fff }
     .gcard.hero .g-next em { color: #c9b6f2 }
-    .grow-end { margin: 22px auto 0; max-width: 720px; display: flex; align-items: center; gap: 14px; background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 22px; padding: 16px 20px }
-    .grow-end b { font-size: 26px; color: var(--lav2); flex-shrink: 0 }
-    .grow-end p { font-size: 15px; font-weight: 700; line-height: 1.5 }
-    @media (max-width: 860px) {
-      .grow { grid-template-columns: 1fr; gap: 14px }
-      .grow::before { top: 20px; bottom: 20px; left: 32px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--card2), var(--lav2)) }
-    }
+    .grow-end { margin: 22px auto 0; max-width: 720px; display: flex; align-items: center; gap: 16px; background: var(--surf); border-radius: 22px; padding: 16px 22px }
+    .grow-end b { font-family: var(--serif); font-size: 28px; color: var(--lav2); flex-shrink: 0 }
+    .grow-end p { font-size: 15px; font-weight: 600 }
+    @media (max-width: 900px) { .grow { grid-template-columns: 1fr } }
 
-    /* ── 3개월 프로그램 ── */
-    .programs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px }
-    .prog { position: relative; overflow: hidden; background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 28px; padding: 26px 24px 22px; display: flex; flex-direction: column; gap: 14px; transition: transform .25s ease, box-shadow .25s ease }
-    .prog::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--accent) }
-    .prog:hover { transform: translateY(-4px); box-shadow: 0 22px 48px rgba(45, 31, 78, .12) }
-    .prog-top { display: flex; gap: 12px; align-items: center }
-    .prog-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex-shrink: 0 }
-    .prog-top b { display: block; font-size: 18px }
-    .prog-top span { font-size: 13px; color: var(--muted) }
-    .prog p { font-size: 14.5px; color: var(--muted); line-height: 1.65 }
-    .prog-chips { display: flex; flex-wrap: wrap; gap: 6px }
-    .prog-chips span { font-size: 12.5px; font-weight: 700; border-radius: 99px; padding: 6px 11px }
-    .prog-price { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--bdr); padding-top: 16px }
-    .prog-price span { font-size: 13px; font-weight: 700; color: var(--muted) }
-    .prog-price b { font-size: 26px; letter-spacing: -.5px }
-    .prog-price b small { font-size: 15px; font-weight: 700; margin-left: 2px }
-    .cmp-wrap { margin-top: 22px; background: var(--surf); border: 1.5px solid var(--bdr); border-radius: 24px; overflow: hidden }
-    .cmp { width: 100%; border-collapse: collapse; font-size: 14.5px }
-    .cmp th, .cmp td { padding: 14px 16px; text-align: center; border-bottom: 1px solid var(--bdr) }
-    .cmp th:first-child, .cmp td:first-child { text-align: left }
-    .cmp th:not(:first-child), .cmp td:not(:first-child) { white-space: nowrap; width: 1%; padding-left: 14px; padding-right: 14px }
-    .cmp thead th { background: var(--card2); font-size: 13px; color: var(--muted) }
-    .cmp thead th.pp { background: var(--lav2); color: #fff }
-    .cmp td.pcol { background: #faf7ff }
-    .cmp tr:last-child td { border-bottom: 0 }
-    .cmp .y { color: var(--lav2); font-weight: 800 }
-    .cmp .n { color: #c3b8d6 }
-
-    /* ── 완주 선물 ── */
-    .gift-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
-    .gift { position: relative; display: block; border: 0; padding: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 5; cursor: pointer; background: #d9cfea; box-shadow: 0 14px 34px rgba(45, 31, 78, .14); transition: transform .25s ease, box-shadow .25s ease; font: inherit; color: #fff; text-align: left }
-    .gift:hover { transform: translateY(-5px) }
-    .gift img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease }
-    .gift:hover img { transform: scale(1.05) }
-    .gift::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 12, 40, 0) 40%, rgba(20, 12, 40, .78) 100%) }
-    .gift-txt { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 1; display: flex; flex-direction: column; gap: 4px }
-    .gift-txt b { font-size: 24px; letter-spacing: -.3px }
-    .gift-txt span { font-size: 13.5px; opacity: .9 }
-    .gift-check { position: absolute; top: 16px; right: 16px; z-index: 1; width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .15); display: grid; place-items: center; color: transparent; font-weight: 900; transition: all .2s }
-    .gift[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--lav2), 0 18px 40px rgba(76, 46, 140, .35) }
-    .gift[aria-pressed="true"] .gift-check { background: var(--lav2); border-color: var(--lav2); color: #fff }
-    .ticket { margin: 26px auto 0; max-width: 620px; display: flex; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(45, 31, 78, .14) }
-    .ticket-l { flex: 1; background: #2d1f4e; color: #fff; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; position: relative }
-    .ticket-l small { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #c9b6f2 }
-    .ticket-l b { font-size: 21px }
+    /* 완주 선물 */
+    .gift-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+    .gift { display: flex; flex-direction: column; border: 0; padding: 0; background: var(--surf); border-radius: 26px; overflow: hidden; cursor: pointer; font: inherit; color: var(--text); text-align: left; transition: transform .25s, box-shadow .25s; box-shadow: 0 0 0 0 transparent }
+    .gift:hover { transform: translateY(-4px) }
+    .gift-img { position: relative; aspect-ratio: 1 / 1; background: var(--bg2); overflow: hidden }
+    .gift-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s }
+    .gift:hover .gift-img img { transform: scale(1.05) }
+    .gift-check { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .85); color: transparent; display: grid; place-items: center; font-weight: 900; transition: all .2s }
+    .gift-txt { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px }
+    .gift-txt b { font-family: var(--serif); font-weight: 600; font-size: 26px; letter-spacing: -.3px }
+    .gift-txt span { font-size: 14px; color: var(--muted) }
+    .gift[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--lav2), 0 20px 44px rgba(76, 46, 140, .2) }
+    .gift[aria-pressed="true"] .gift-check { background: var(--lav2); color: #fff }
+    .ticket { margin: 30px auto 0; max-width: 620px; display: flex; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(45, 31, 78, .14) }
+    .ticket-l { flex: 1; background: var(--deep); color: #fff; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px }
+    .ticket-l small { font-size: 11px; font-weight: 800; letter-spacing: 1.8px; color: #c9b6f2 }
+    .ticket-l b { font-family: var(--serif); font-weight: 600; font-size: 22px }
     .ticket-l span { font-size: 13px; color: #d9cdf3 }
-    .ticket-r { width: 128px; background: #c9b6f2; color: #2d1f4e; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative; border-left: 2px dashed rgba(45, 31, 78, .35) }
-    .ticket-r::before, .ticket-r::after { content: ''; position: absolute; left: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg) }
+    .ticket-r { width: 130px; background: #c9b6f2; color: var(--deep); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative; border-left: 2px dashed rgba(45, 31, 78, .35) }
+    .ticket-r::before, .ticket-r::after { content: ''; position: absolute; left: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--bg2) }
     .ticket-r::before { top: -11px }
     .ticket-r::after { bottom: -11px }
-    .ticket-r b { font-size: 30px; line-height: 1 }
+    .ticket-r b { font-family: var(--serif); font-size: 30px; line-height: 1 }
     .ticket-r span { font-size: 11.5px; font-weight: 800 }
-    .gift-rule { text-align: center; margin-top: 16px; font-size: 15px; font-weight: 700 }
+    .gift-rule { text-align: center; margin-top: 16px; font-size: 15px; font-weight: 600 }
     .gift-rule b { color: var(--lav2) }
     @media (max-width: 760px) {
-      .gift-cards { grid-template-columns: repeat(3, 78%); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 14px; margin: 0 -4px; scrollbar-width: none }
+      .gift-cards { grid-template-columns: repeat(3, 80%); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 14px; margin: 0 -4px; scrollbar-width: none }
       .gift-cards::-webkit-scrollbar { display: none }
       .gift { scroll-snap-align: center }
       .ticket-r { width: 100px }
     }
 
-    /* ── 마지막 CTA / 푸터 ── */
-    .final {
-      text-align: center;
-      background: var(--grad);
-      color: #fff;
-      border-radius: 28px;
-      padding: 56px 24px
-    }
+    /* 기능 */
+    .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px }
+    .feat-item { background: var(--surf); border-radius: 24px; padding: 24px 22px; display: flex; flex-direction: column; gap: 10px }
+    .feat-ic { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--lav2); background: var(--card2) }
+    .feat-item h3 { font-family: var(--serif); font-weight: 600; font-size: 19px }
+    .feat-item p { font-size: 14px; color: var(--muted) }
+    @media (max-width: 960px) { .feat { grid-template-columns: 1fr 1fr } }
+    @media (max-width: 520px) { .feat { grid-template-columns: 1fr } }
 
-    .final h2 {
-      font-family: 'Playfair Display', 'Nunito', serif;
-      font-size: clamp(26px, 3.6vw, 36px);
-      margin-bottom: 10px
-    }
+    /* 첫 주 흐름 (기존 블록 재사용) */
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 36px }
+    .sec-head .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--lav2); margin-bottom: 10px }
+    .sec-head h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 3.8vw, 44px); line-height: 1.28; letter-spacing: -.6px }
+    .sec-head p { margin-top: 12px; color: var(--muted) }
+    .trial { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px }
+    .tday { background: var(--surf); border-radius: 24px; padding: 22px 20px 20px }
+    .tday .when { display: inline-block; font-size: 12px; font-weight: 800; color: var(--lav2); background: var(--card2); border-radius: 99px; padding: 4px 11px; margin-bottom: 12px }
+    .tday h3 { font-family: var(--serif); font-weight: 600; font-size: 17.5px; margin-bottom: 6px; line-height: 1.4 }
+    .tday p { font-size: 14px; color: var(--muted) }
+    .tday .win { margin-top: 12px; font-size: 13px; font-weight: 700; background: #fff6fa; border-radius: 12px; padding: 8px 10px }
+    .tday .win::before { content: '✓ '; color: var(--rose2) }
+    .trial-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 18px }
 
-    .final p {
-      opacity: .92;
-      margin-bottom: 26px
-    }
+    /* 페르소나 (기존 블록 재사용) */
+    .personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px }
+    .persona { background: var(--surf); border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 14px }
+    .p-top { display: flex; gap: 14px; align-items: center }
+    .p-av { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; flex-shrink: 0 }
+    .p-top b { display: block; font-family: var(--serif); font-weight: 600; font-size: 17px }
+    .p-top span { font-size: 13px; color: var(--muted) }
+    .p-life { font-size: 13.5px; color: var(--muted); background: var(--bg); border-radius: 14px; padding: 10px 12px }
+    .p-q { font-size: 12px; font-weight: 800; color: var(--lav2); margin-bottom: 4px }
+    .p-a { font-size: 14.5px; line-height: 1.65 }
+    .p-fit { border-top: 1px solid var(--bdr); padding-top: 14px; font-size: 14px }
+    .p-fit b { color: var(--lav2) }
+    .p-fit ul { margin: 6px 0 0 18px; color: var(--muted) }
+    .sim-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #8a5a00; background: #fff5dc; border-radius: 99px; padding: 5px 12px; margin-top: 12px }
 
-    .final .btn {
-      background: #fff;
-      color: var(--lav2);
-      box-shadow: 0 10px 26px rgba(45, 31, 78, .25)
-    }
-
-    footer {
-      padding-block: 34px 44px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted)
-    }
-
-    footer p+p {
-      margin-top: 6px
-    }
-
-    @media (max-width: 860px) {
-      .hero {
-        padding-block: 40px 52px
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 36px
-      }
-
-      .grid4 {
-        grid-template-columns: 1fr 1fr
-      }
-
-      .grid3 {
-        grid-template-columns: 1fr
-      }
-
-      section {
-        padding-block: 52px
-      }
-    }
-
-    @media (max-width: 480px) {
-      .grid4 {
-        grid-template-columns: 1fr
-      }
-
-      .cta .btn {
-        width: 100%
-      }
-    }
+    /* 마지막 CTA, 푸터 */
+    .final { position: relative; overflow: hidden; border-radius: 32px; background: var(--deep); color: #fff; padding: 64px 28px; text-align: center }
+    .final::before { content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 182, 242, .35), transparent 70%); top: -180px; right: -120px }
+    .final h2 { position: relative; font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 3.8vw, 42px); line-height: 1.3 }
+    .final p { position: relative; color: #d9cdf3; margin: 12px 0 28px }
+    .final .pill { position: relative }
+    footer { padding: 36px 0 48px; text-align: center; font-size: 13px; color: var(--muted) }
+    footer p + p { margin-top: 6px }
   </style>
 </head>
 
@@ -605,183 +250,200 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="/" aria-label="Bellamona 홈">
-        <i>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-            <path d="M12 2C6 2 2 8 2 12s4 10 10 10 10-4 10-10S18 2 12 2z" />
-            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-            <line x1="9" y1="9" x2="9.01" y2="9" />
-            <line x1="15" y1="9" x2="15.01" y2="9" />
-          </svg>
-        </i>
+        <i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><path d="M12 2C6 2 2 8 2 12s4 10 10 10 10-4 10-10S18 2 12 2z" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" /></svg></i>
         Bellamona
       </a>
-      <a class="btn btn-p btn-sm js-cta" href="/login">시작하기</a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#program">프로그램</a>
+        <a href="#evolve">AI 리포트</a>
+        <a href="#gift">완주 선물</a>
+        <a href="/recipe">레시피</a>
+      </nav>
+      <a class="pill pill-dark pill-sm js-cta" href="/login"><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="js-cta-text">시작하기</span></a>
     </div>
   </header>
 
   <main>
-    <!-- 히어로 -->
     <div class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">벨라모나 · HORMONE BALANCE</div>
-          <h1>내 몸의 리듬에 맞춘<br /><em>하루 한 번의 체크</em></h1>
-          <p class="lead">PCOS 여성을 위한 호르몬·혈당·감정 통합 관리. 식사·운동·마음·영양을 한 곳에서 기록하고, 생리주기와 목표에 맞춘 칼로리와 AI 리포트를 받아보세요.</p>
-          <div class="cta">
-            <a class="btn btn-p js-cta" href="/login">
-              <svg width="18" height="18" viewBox="0 0 24 24">
-                <path
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                  fill="#fff" />
-                <path
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                  fill="#fff" opacity=".85" />
-                <path
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                  fill="#fff" opacity=".7" />
-                <path
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                  fill="#fff" opacity=".9" />
-              </svg>
-              <span class="js-cta-text">Google로 시작하기</span>
-            </a>
-            <a class="btn btn-o" href="#features">기능 둘러보기</a>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <h1>나를 알아가는<br><em class="acc">3개월,</em> 벨라모나</h1>
+            <p class="lead">버튼 몇 번이면 하루 기록이 끝나요. AI 리포트가 잘한 점과 다음 행동을 알려주고, 완주하면 필라테스, 요가, 마사지 이용권을 선물해요.</p>
+            <div class="cta">
+              <a class="pill pill-dark js-cta" href="/login"><span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="js-cta-text">무료로 시작하기</span></a>
+              <a class="pill pill-ghost" href="#program">프로그램 보기</a>
+            </div>
           </div>
-          <p class="note">개인정보는 안전하게 보호됩니다</p>
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1764111585854-e447928a6eeb?w=1200&amp;q=78&amp;auto=format&amp;fit=crop" alt="스튜디오에서 요가 자세를 하는 여성">
+            <div class="hero-float"><span class="ok">✓</span><div><small>오늘 잘한 것</small><b>7시간 푹 자고, 영양제도 챙겼어요</b></div></div>
+          </div>
         </div>
 
-        <!-- 앱 화면 예시(설명용 일러스트) -->
-        <div>
-          <div class="phone" role="img" aria-label="Bellamona 앱 화면 예시">
-            <div class="cap">TODAY</div>
-            <h3>오늘도 빛나는 하루 ✨</h3>
-            <div class="mcard">
-              <div class="ring-row">
-                <svg width="64" height="64" viewBox="0 0 64 64">
-                  <circle cx="32" cy="32" r="26" fill="none" stroke="#ede6ff" stroke-width="8" />
-                  <circle cx="32" cy="32" r="26" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round"
-                    stroke-dasharray="163" stroke-dashoffset="41" transform="rotate(-90 32 32)" />
-                  <defs>
-                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#5bb8f5" />
-                      <stop offset="1" stop-color="#9575cd" />
-                    </linearGradient>
-                  </defs>
-                  <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#2d1f4e">75%</text>
-                </svg>
-                <div><b>오늘 달성률</b><span>체크할수록 차오르는 링</span></div>
-              </div>
-            </div>
-            <div class="chips">
-              <div class="chip c1">🍽 식사<small>기록 완료</small></div>
-              <div class="chip c2">💪 운동<small>루틴 체크</small></div>
-              <div class="chip c3">🧘 마음<small>수면 기록</small></div>
-              <div class="chip c4">💊 영양<small>영양제 체크</small></div>
-            </div>
-          </div>
-          <p class="mock-tag">※ 화면 예시입니다</p>
+        <div class="stats">
+          <div class="stat"><b>4<small>번</small></b><span>하루 체크인, 버튼만</span></div>
+          <div class="stat"><b>28,000<small>+</small></b><span>건강 레시피</span></div>
+          <div class="stat"><b>3<small>개월</small></b><span>나에게 맞는 프로그램</span></div>
+          <div class="stat"><b>80<small>%</small></b><span>기록하면 완주 선물</span></div>
+          <p>음식 이름을 몰라도 칼로리 구간만 골라 기록해요. 쌓인 기록으로 AI가 내 패턴을 찾고, 다음에 해볼 행동을 하나씩 알려드려요.</p>
         </div>
       </div>
     </div>
 
-    <!-- 4가지 기록 -->
+    <!-- 3개월 프로그램 -->
+    <section id="program">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <div class="kicker">PROGRAM</div>
+            <h2>나에게 맞는 <em class="acc">프로그램</em></h2>
+            <p>점수는 무료로 보고, 프로그램에서는 알림과 AI 리포트가 행동을 함께 바꿔 나가요.</p>
+          </div>
+          <a class="pill pill-light pill-sm" href="#compare"><span class="arr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>무료와 비교하기</a>
+        </div>
+        <div class="svc">
+          <article class="svc-item">
+            <div class="svc-ic" style="background:#e8f1fd;color:#3d74a8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+            <h3>직장인 프로그램</h3>
+            <p>퇴근 시간, 야근, 회식처럼 직장인의 하루를 기준으로 패턴을 읽고, 바쁜 날에도 할 수 있는 행동 하나를 골라 드려요.</p>
+            <div class="svc-tags"><span>저녁 과식</span><span>야근 다음 날 운동</span><span>수면 리듬</span></div>
+            <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
+          </article>
+          <article class="svc-item">
+            <div class="svc-ic" style="background:#fde8f1;color:#b8487a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+            <h3>임신준비 프로그램</h3>
+            <p>거르지 않는 식사, 충분한 잠, 영양제처럼 꾸준함이 중요한 습관을 매일 같은 시간에 알림으로 챙겨 드려요.</p>
+            <div class="svc-tags"><span>규칙적인 식사</span><span>수면 7시간</span><span>영양제 챙기기</span></div>
+            <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
+          </article>
+          <article class="svc-item">
+            <div class="svc-ic" style="background:#e6f6ea;color:#3f8a57"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 0 16 0"/><path d="M8 10a4 4 0 0 1 8 0"/><circle cx="12" cy="5" r="1.5"/></svg></div>
+            <h3>출산후관리 프로그램</h3>
+            <p>아기 일정에 맞춰 짧게라도 챙길 수 있는 행동을 제안해요. 체중보다 끼니와 회복을 먼저 챙겨요.</p>
+            <div class="svc-tags"><span>끼니 거르지 않기</span><span>쪼개 자는 잠</span><span>가벼운 산책</span></div>
+            <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
+          </article>
+        </div>
+        <div id="compare"></div>
+        <div class="cmp-wrap">
+          <table class="cmp">
+            <thead><tr><th scope="col">받는 것</th><th scope="col">무료</th><th scope="col" class="pp">프로그램</th></tr></thead>
+            <tbody>
+              <tr><td>버튼으로 기록하기</td><td class="y">O</td><td class="y pcol">O</td></tr>
+              <tr><td>오늘 점수, 못 한 이유 대시보드</td><td class="y">O</td><td class="y pcol">O</td></tr>
+              <tr><td>시간 맞춰 오는 알림</td><td class="n">-</td><td class="y pcol">O</td></tr>
+              <tr><td>AI 리포트 (잘한 점, 행동 패턴)</td><td class="n">-</td><td class="y pcol">O</td></tr>
+              <tr><td>다음 행동 제안</td><td class="n">-</td><td class="y pcol">O</td></tr>
+              <tr><td>완주 선물 (센터 이용권)</td><td class="n">-</td><td class="y pcol">O</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기록이 쌓이는 과정 -->
+    <section class="tint" id="evolve">
+      <div class="wrap">
+        <div class="shead center">
+          <div>
+            <div class="kicker">AI REPORT</div>
+            <h2>하루, 일주일, 한 달.<br>쌓일수록 나를 더 <em class="acc">잘 알아요</em></h2>
+            <p>하루 네 번, 버튼만 눌러도 기록이 쌓여요. 점 하나가 기록 하나예요.</p>
+          </div>
+        </div>
+        <div class="grow">
+          <article class="gcard" data-n="4">
+            <div class="g-step"><span class="g-pin"><i></i></span><small>DAY 1</small></div>
+            <div class="g-title"><b>하루</b><span>기록 4개</span></div>
+            <div class="g-dots" aria-hidden="true"></div>
+            <div class="g-know"><span>오늘 먹은 것, 잔 시간</span></div>
+            <div class="g-rep">
+              <div class="g-bub g-good"><em>잘한 것</em>7시간을 푹 잤어요</div>
+              <div class="g-bub g-next"><em>다음 행동</em>내일 저녁은 한 단계 가볍게</div>
+            </div>
+          </article>
+          <article class="gcard" data-n="28">
+            <div class="g-step"><span class="g-pin"><i></i></span><small>WEEK 1</small></div>
+            <div class="g-title"><b>일주일</b><span>기록 28개</span></div>
+            <div class="g-dots" aria-hidden="true"></div>
+            <div class="g-know"><span>오늘 먹은 것, 잔 시간</span><span>요일별 흐름</span></div>
+            <div class="g-rep">
+              <div class="g-bub g-good"><em>잘한 것</em>7일 중 6일 기록했어요</div>
+              <div class="g-bub g-next"><em>찾은 패턴</em>화, 목요일 저녁이 유독 무거워요. 그날 점심을 든든하게 먹어 봐요</div>
+            </div>
+          </article>
+          <article class="gcard hero" data-n="120">
+            <div class="g-step"><span class="g-pin"><i></i></span><small>MONTH 1</small></div>
+            <div class="g-title"><b>한 달</b><span>기록 120개</span></div>
+            <div class="g-dots" aria-hidden="true"></div>
+            <div class="g-know"><span>오늘 먹은 것, 잔 시간</span><span>요일별 흐름</span><span>잠과 운동의 연결</span><span>야근, 회식 패턴</span></div>
+            <div class="g-rep">
+              <div class="g-bub g-good"><em>잘한 것</em>4주 동안 영양제를 26일 챙겼어요</div>
+              <div class="g-bub g-next"><em>찾은 패턴</em>6시간 못 잔 야근 다음 날엔 운동을 쉬어요. 그날은 10분 걷기로 바꿔 봐요</div>
+            </div>
+          </article>
+        </div>
+        <div class="grow-end"><b>3달</b><p>기록 360개가 모이면, 나에게 맞는 루틴을 AI가 골라 드려요.</p></div>
+      </div>
+    </section>
+
+    <!-- 완주 선물 -->
+    <section class="tint" id="gift">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <div class="kicker">FINISHER GIFT</div>
+            <h2>3개월 완주하면,<br>원하는 <em class="acc">클래스</em>를 선물해요</h2>
+            <p>필라테스, 요가, 마사지 중에서 하나를 골라요.</p>
+          </div>
+        </div>
+        <div class="gift-cards" role="group" aria-label="완주 선물 고르기">
+          <button type="button" class="gift" aria-pressed="true" data-g="필라테스">
+            <span class="gift-img"><img src="https://images.unsplash.com/photo-1747238415033-b74eec07eb59?w=900&amp;q=75&amp;auto=format&amp;fit=crop" alt="리포머 위에서 필라테스를 하는 여성" loading="lazy"><span class="gift-check" aria-hidden="true">✓</span></span>
+            <span class="gift-txt"><b>필라테스</b><span>코어부터 단단하게</span><span class="link-arr"><i>→</i>이걸로 고를래요</span></span>
+          </button>
+          <button type="button" class="gift" aria-pressed="false" data-g="요가">
+            <span class="gift-img"><img src="https://images.unsplash.com/photo-1548966268-b978ed7b2e83?w=900&amp;q=75&amp;auto=format&amp;fit=crop" alt="요가 매트 위의 여성" loading="lazy"><span class="gift-check" aria-hidden="true">✓</span></span>
+            <span class="gift-txt"><b>요가</b><span>몸과 호흡을 가볍게</span><span class="link-arr"><i>→</i>이걸로 고를래요</span></span>
+          </button>
+          <button type="button" class="gift" aria-pressed="false" data-g="마사지">
+            <span class="gift-img"><img src="https://images.unsplash.com/photo-1639162906614-0603b0ae95fd?w=900&amp;q=75&amp;auto=format&amp;fit=crop" alt="스파에서 등 마사지를 받는 여성" loading="lazy"><span class="gift-check" aria-hidden="true">✓</span></span>
+            <span class="gift-txt"><b>마사지</b><span>3개월 수고한 나에게</span><span class="link-arr"><i>→</i>이걸로 고를래요</span></span>
+          </button>
+        </div>
+        <div class="ticket" aria-live="polite">
+          <div class="ticket-l"><small>BELLAMONA FINISHER</small><b id="ticket-name">필라테스 이용권</b><span>3개월 프로그램 완주 선물</span></div>
+          <div class="ticket-r"><b>80%</b><span>기록하면 내 것</span></div>
+        </div>
+        <p class="gift-rule">90일 중 <b>72일</b>만 기록하면 받아요. 못 한 날도 이유를 남기면 기록한 날이에요.</p>
+      </div>
+    </section>
+
+    <!-- 기능 -->
     <section id="features">
       <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">DAILY CHECK</div>
-          <h2>하루를 이루는 네 가지, 한 화면에서</h2>
-          <p>복잡한 기록은 덜고, 매일 이어갈 수 있는 체크만 남겼어요.</p>
-        </div>
-        <div class="grid4">
-          <div class="card">
-            <div class="ic" style="background:#e3f4ff">🍽</div>
-            <h3>식사</h3>
-            <p>먹은 음식을 검색하면 칼로리·영양성분·GI를 자동으로 계산해 줘요.</p>
-          </div>
-          <div class="card">
-            <div class="ic" style="background:#e6f6e7">💪</div>
-            <h3>운동</h3>
-            <p>부위별 근력 루틴과 스트레칭, 유산소를 기록하고 소모 칼로리를 자동으로 확인해요.</p>
-          </div>
-          <div class="card">
-            <div class="ic" style="background:#efe7fb">🧘</div>
-            <h3>마음</h3>
-            <p>수면 시간과 루틴을 기록하며 컨디션의 흐름을 살펴봐요.</p>
-          </div>
-          <div class="card">
-            <div class="ic" style="background:#fde6ef">💊</div>
-            <h3>영양</h3>
-            <p>챙겨 먹는 영양제를 등록하고 매일 복용 여부를 체크해요.</p>
+        <div class="shead">
+          <div>
+            <div class="kicker">FEATURES</div>
+            <h2>꾸준함을 돕는 <em class="acc">기능들</em></h2>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 더 있는 기능 -->
-    <section class="alt">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">MORE</div>
-          <h2>꾸준함을 도와주는 기능들</h2>
-        </div>
-        <div class="grid3">
-          <div class="card">
-            <h3>📈 대시보드</h3>
-            <p>달력과 월간 성과로 내 기록을 한눈에 보고, 지난 날짜도 다시 채울 수 있어요.</p>
-          </div>
-          <div class="card">
-            <h3>🥗 1,100개+ 레시피</h3>
-            <p>저속노화 식단에 맞춘 레시피를 재료와 순서, 칼로리와 함께 찾아볼 수 있어요.</p>
-          </div>
-          <div class="card">
-            <h3>🌙 생리주기 맞춤 목표</h3>
-            <p>생리주기를 기록하면 주기에 맞춰 목표 칼로리를 보여주고 다음 주기를 예측해요.</p>
-          </div>
-          <div class="card">
-            <h3>🤖 AI 리포트</h3>
-            <p>하루 기록을 바탕으로 인사이트와 다음 행동을 제안하는 리포트를 받아요.</p>
-          </div>
-          <div class="card">
-            <h3>🍰 치팅데이 적립</h3>
-            <p>목표보다 덜 먹은 칼로리를 모아두었다가 치팅데이에 사용할 수 있어요.</p>
-          </div>
-          <div class="card">
-            <h3>👯 친구와 함께</h3>
-            <p>친구 코드로 연결하면 서로의 달성률을 비교하며 함께 동기부여를 받아요.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 사용 방법 -->
-    <section>
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">HOW IT WORKS</div>
-          <h2>1분이면 시작해요</h2>
-        </div>
-        <div class="grid3">
-          <div class="step">
-            <div class="n">1</div>
-            <h3>Google로 로그인</h3>
-            <p>별도 가입 없이 Google 계정으로 바로 시작해요.</p>
-          </div>
-          <div class="step">
-            <div class="n">2</div>
-            <h3>기본 정보 입력</h3>
-            <p>키·몸무게·목표를 입력하면 하루 목표 칼로리를 계산해 줘요.</p>
-          </div>
-          <div class="step">
-            <div class="n">3</div>
-            <h3>매일 체크하기</h3>
-            <p>식사·운동·마음·영양을 체크하고 대시보드에서 변화를 확인해요.</p>
-          </div>
+        <div class="feat">
+          <div class="feat-item"><div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14a7 7 0 0 1-14 0z"/><path d="M9 7c0-1 1-1.5 1-2.5M13 7c0-1 1-1.5 1-2.5"/></svg></div><h3>식사</h3><p>음식을 검색하면 1인분 칼로리를 계산해 주고, 몰라도 칼로리 구간만 고르면 돼요.</p></div>
+          <div class="feat-item"><div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></div><h3>운동</h3><p>근력, 스트레칭, 걷기와 필라테스를 강도별로 기록하고 소모 칼로리를 확인해요.</p></div>
+          <div class="feat-item"><div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><h3>수면, 생리주기</h3><p>수면을 기록하고, 생리 시작일만 넣으면 다음 예정일을 자동으로 계산해요.</p></div>
+          <div class="feat-item"><div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>28,000개+ 레시피</h3><p>재료, 조리시간, 칼로리, 비용으로 골라 보는 건강 레시피예요.</p></div>
+          <div class="feat-item"><div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></div><h3>대시보드</h3><p>달력에서 지난 달 기록과 날짜별 달성률을 넘겨 보며 확인해요.</p></div>
+          <div class="feat-item"><div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg></div><h3>만회 행동</h3><p>목표보다 많이 먹은 날, 내 기록에서 찾은 만회 방법을 하나씩 알려줘요.</p></div>
+          <div class="feat-item"><div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7c-2-4-6-4-6-1s4 1 6 1zM12 7c2-4 6-4 6-1s-4 1-6 1z"/></svg></div><h3>치팅데이 적립</h3><p>점심과 저녁을 기록한 날, 목표보다 덜 먹은 만큼 모아 두었다 써요.</p></div>
+          <div class="feat-item"><div class="feat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 20a5 5 0 0 1 7-4.6"/></svg></div><h3>친구와 함께</h3><p>친구 코드로 연결하면 서로의 달성률을 비교하며 동기부여를 받아요.</p></div>
         </div>
       </div>
     </section>
 
     <!-- 7일 무료 체험 흐름 -->
-    <section class="alt" id="trial">
+    <section id="trial">
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">FIRST WEEK</div>
@@ -824,138 +486,8 @@
       </div>
     </section>
 
-    <!-- 기록이 쌓이는 과정 -->
-    <section class="alt" id="evolve">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">AI REPORT</div>
-          <h2>하루, 일주일, 한 달.<br>쌓일수록 나를 더 잘 알아요</h2>
-          <p>하루 네 번, 버튼만 눌러도 기록이 쌓여요. 점 하나가 기록 하나예요.</p>
-        </div>
-        <div class="grow">
-          <article class="gcard" data-n="4">
-            <div class="g-step"><span class="g-pin"><i></i></span><small>DAY 1</small></div>
-            <div class="g-title"><b>하루</b><span>기록 4개</span></div>
-            <div class="g-dots" aria-hidden="true"></div>
-            <div class="g-know"><span>오늘 먹은 것, 잔 시간</span></div>
-            <div class="g-rep">
-              <div class="g-bub g-good"><em>잘한 것</em>7시간을 푹 잤어요</div>
-              <div class="g-bub g-next"><em>다음 행동</em>내일 저녁은 한 단계 가볍게</div>
-            </div>
-          </article>
-          <article class="gcard" data-n="28">
-            <div class="g-step"><span class="g-pin"><i></i></span><small>WEEK 1</small></div>
-            <div class="g-title"><b>일주일</b><span>기록 28개</span></div>
-            <div class="g-dots" aria-hidden="true"></div>
-            <div class="g-know"><span>오늘 먹은 것, 잔 시간</span><span>요일별 흐름</span></div>
-            <div class="g-rep">
-              <div class="g-bub g-good"><em>잘한 것</em>7일 중 6일 기록했어요</div>
-              <div class="g-bub g-next"><em>찾은 패턴</em>화, 목요일 저녁이 유독 무거워요. 그날 점심을 든든하게 먹어 봐요</div>
-            </div>
-          </article>
-          <article class="gcard hero" data-n="120">
-            <div class="g-step"><span class="g-pin"><i></i></span><small>MONTH 1</small></div>
-            <div class="g-title"><b>한 달</b><span>기록 120개</span></div>
-            <div class="g-dots" aria-hidden="true"></div>
-            <div class="g-know"><span>오늘 먹은 것, 잔 시간</span><span>요일별 흐름</span><span>잠과 운동의 연결</span><span>야근, 회식 패턴</span></div>
-            <div class="g-rep">
-              <div class="g-bub g-good"><em>잘한 것</em>4주 동안 영양제를 26일 챙겼어요</div>
-              <div class="g-bub g-next"><em>찾은 패턴</em>6시간 못 잔 야근 다음 날엔 운동을 쉬어요. 그날은 10분 걷기로 바꿔 봐요</div>
-            </div>
-          </article>
-        </div>
-        <div class="grow-end"><b>3달</b><p>기록 360개가 모이면, 나에게 맞는 루틴을 AI가 골라 드려요.</p></div>
-      </div>
-    </section>
-
-    <!-- 3개월 프로그램 -->
-    <section id="program">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">3-MONTH PROGRAM</div>
-          <h2>나에게 맞는 3개월 프로그램</h2>
-          <p>점수는 무료로 보고, 프로그램에서는 알림과 AI 리포트가 행동을 함께 바꿔 나가요.</p>
-        </div>
-        <div class="programs">
-          <article class="prog" style="--accent:#5b9ad8">
-            <div class="prog-top">
-              <div class="prog-ic" style="background:#e8f1fd;color:#3d74a8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
-              <div><b>직장인 프로그램</b><span>퇴근 후 지쳐도 꾸준히 하고 싶은 분</span></div>
-            </div>
-            <p>퇴근 시간, 야근, 회식처럼 직장인의 하루를 기준으로 패턴을 읽고, 바쁜 날에도 할 수 있는 행동 하나를 골라 드려요.</p>
-            <div class="prog-chips"><span style="background:#e8f1fd;color:#3d74a8">저녁 과식</span><span style="background:#e8f1fd;color:#3d74a8">야근 다음 날 운동</span><span style="background:#e8f1fd;color:#3d74a8">수면 리듬</span></div>
-            <div class="prog-price"><span>3개월</span><b>39,000<small>원</small></b></div>
-          </article>
-          <article class="prog" style="--accent:#e46a9b">
-            <div class="prog-top">
-              <div class="prog-ic" style="background:#fde8f1;color:#b8487a"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
-              <div><b>임신준비 프로그램</b><span>몸을 미리 준비하고 싶은 예비 엄마</span></div>
-            </div>
-            <p>거르지 않는 식사, 충분한 잠, 영양제처럼 꾸준함이 중요한 습관을 매일 같은 시간에 알림으로 챙겨 드려요.</p>
-            <div class="prog-chips"><span style="background:#fde8f1;color:#b8487a">규칙적인 식사</span><span style="background:#fde8f1;color:#b8487a">수면 7시간</span><span style="background:#fde8f1;color:#b8487a">영양제 챙기기</span></div>
-            <div class="prog-price"><span>3개월</span><b>39,000<small>원</small></b></div>
-          </article>
-          <article class="prog" style="--accent:#5cb27a">
-            <div class="prog-top">
-              <div class="prog-ic" style="background:#e6f6ea;color:#3f8a57"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 0 16 0"/><path d="M8 10a4 4 0 0 1 8 0"/><circle cx="12" cy="5" r="1.5"/></svg></div>
-              <div><b>출산후관리 프로그램</b><span>출산 후 몸을 천천히 회복하고 싶은 분</span></div>
-            </div>
-            <p>아기 일정에 맞춰 짧게라도 챙길 수 있는 행동을 제안해요. 체중보다 끼니와 회복을 먼저 챙겨요.</p>
-            <div class="prog-chips"><span style="background:#e6f6ea;color:#3f8a57">끼니 거르지 않기</span><span style="background:#e6f6ea;color:#3f8a57">쪼개 자는 잠</span><span style="background:#e6f6ea;color:#3f8a57">가벼운 산책</span></div>
-            <div class="prog-price"><span>3개월</span><b>39,000<small>원</small></b></div>
-          </article>
-        </div>
-        <div class="cmp-wrap">
-          <table class="cmp">
-            <thead><tr><th scope="col">받는 것</th><th scope="col">무료</th><th scope="col" class="pp">프로그램</th></tr></thead>
-            <tbody>
-              <tr><td>버튼으로 기록하기</td><td class="y">O</td><td class="y pcol">O</td></tr>
-              <tr><td>오늘 점수, 못 한 이유 대시보드</td><td class="y">O</td><td class="y pcol">O</td></tr>
-              <tr><td>시간 맞춰 오는 알림</td><td class="n">-</td><td class="y pcol">O</td></tr>
-              <tr><td>AI 리포트 (잘한 점, 행동 패턴)</td><td class="n">-</td><td class="y pcol">O</td></tr>
-              <tr><td>다음 행동 제안</td><td class="n">-</td><td class="y pcol">O</td></tr>
-              <tr><td>완주 선물 (센터 이용권)</td><td class="n">-</td><td class="y pcol">O</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 완주 선물 -->
-    <section class="alt" id="gift">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">FINISHER GIFT</div>
-          <h2>3개월 완주하면,<br>원하는 클래스를 선물해요</h2>
-          <p>필라테스, 요가, 마사지 중에서 하나를 골라요.</p>
-        </div>
-        <div class="gift-cards" role="group" aria-label="완주 선물 고르기">
-          <button type="button" class="gift" aria-pressed="true" data-g="필라테스">
-            <img src="https://images.unsplash.com/photo-1747238415033-b74eec07eb59?w=900&amp;q=75&amp;auto=format&amp;fit=crop" alt="리포머 위에서 필라테스를 하는 여성" loading="lazy">
-            <span class="gift-check" aria-hidden="true">✓</span>
-            <span class="gift-txt"><b>필라테스</b><span>코어부터 단단하게</span></span>
-          </button>
-          <button type="button" class="gift" aria-pressed="false" data-g="요가">
-            <img src="https://images.unsplash.com/photo-1764111585854-e447928a6eeb?w=900&amp;q=75&amp;auto=format&amp;fit=crop" alt="스튜디오 매트 위에서 요가 자세를 하는 여성" loading="lazy">
-            <span class="gift-check" aria-hidden="true">✓</span>
-            <span class="gift-txt"><b>요가</b><span>몸과 호흡을 가볍게</span></span>
-          </button>
-          <button type="button" class="gift" aria-pressed="false" data-g="마사지">
-            <img src="https://images.unsplash.com/photo-1639162906614-0603b0ae95fd?w=900&amp;q=75&amp;auto=format&amp;fit=crop" alt="스파에서 등 마사지를 받는 여성" loading="lazy">
-            <span class="gift-check" aria-hidden="true">✓</span>
-            <span class="gift-txt"><b>마사지</b><span>3개월 수고한 나에게</span></span>
-          </button>
-        </div>
-        <div class="ticket" aria-live="polite">
-          <div class="ticket-l"><small>BELLAMONA FINISHER</small><b id="ticket-name">필라테스 이용권</b><span>3개월 프로그램 완주 선물</span></div>
-          <div class="ticket-r"><b>80%</b><span>기록하면 내 것</span></div>
-        </div>
-        <p class="gift-rule">90일 중 <b>72일</b>만 기록하면 받아요. 못 한 날도 이유를 남기면 기록한 날이에요.</p>
-      </div>
-    </section>
-
     <!-- 가상 고객 인터뷰 -->
-    <section id="voices">
+    <section class="tint" id="voices">
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">WHO IT'S FOR</div>
@@ -1010,12 +542,12 @@
       </div>
     </section>
 
-    <section style="padding-top:0">
+    <section>
       <div class="wrap">
         <div class="final">
-          <h2>오늘부터, 내 몸의 리듬을 기록해 보세요</h2>
-          <p>작은 체크가 쌓이면 나에게 맞는 패턴이 보여요.</p>
-          <a class="btn js-cta" href="/login"><span class="js-cta-text">Google로 시작하기</span></a>
+          <h2>오늘, 버튼 하나로<br>내 몸의 리듬을 기록해 보세요</h2>
+          <p>작은 기록이 쌓이면 나에게 맞는 패턴이 보여요.</p>
+          <a class="pill pill-light js-cta" href="/login"><span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="js-cta-text">무료로 시작하기</span></a>
         </div>
       </div>
     </section>
@@ -1023,8 +555,8 @@
 
   <footer>
     <div class="wrap">
-      <p class="serif" style="font-size:16px;font-weight:700;color:var(--text)">Bellamona</p>
-      <p>Bellamona는 건강 습관 기록을 돕는 서비스이며, 의학적 진단·치료를 대신하지 않아요. 건강 상태에 대한 판단은 전문가와 상담하세요.</p>
+      <p style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text)">Bellamona</p>
+      <p>Bellamona는 건강 습관 기록을 돕는 서비스이며, 의학적 진단과 치료를 대신하지 않아요. 건강 상태에 대한 판단은 전문가와 상담하세요.</p>
       <p><a href="/recipe" style="color:var(--lav2);font-weight:700">건강 레시피 모음 보기 →</a></p>
     </div>
   </footer>
@@ -1063,7 +595,6 @@
       if (localStorage.getItem('bellamona_token')) {
         document.querySelectorAll('.js-cta').forEach(function (a) { a.setAttribute('href', '/home'); });
         document.querySelectorAll('.js-cta-text').forEach(function (t) { t.textContent = '앱 열기'; });
-        var first = document.querySelector('header .js-cta'); if (first) first.textContent = '앱 열기';
       }
     } catch (e) { }
   </script>
