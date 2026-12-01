@@ -3,6 +3,10 @@
 
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/images/brand/bellamona-icon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+  <meta name="theme-color" content="#8F6FD1" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <title>Bellamona — 호르몬 밸런스 관리</title>
   <meta name="description" content="PCOS 여성을 위한 호르몬·혈당·감정 통합 관리. 식사·운동·마음·영양을 하루에 한 번에 기록하고, 생리주기에 맞춘 목표 칼로리와 AI 리포트를 받아보세요." />
@@ -12,29 +16,35 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@500;600;700&display=swap"
     rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
-      --bg: #f6f2fb;
-      --bg2: #efe8f8;
+      /* 벨라모나 CI: Lavender Purple #8F6FD1, Sky Blue #CFE7FF, Soft Purple #EDE5FF, Cloud Blue #F5FAFF, Misty Lavender #F8F1FF */
+      --ci-lav: #8F6FD1;
+      --ci-sky: #CFE7FF;
+      --ci-soft: #EDE5FF;
+      --ci-cloud: #F5FAFF;
+      --ci-mist: #F8F1FF;
+      --bg: #F7F6FE;
+      --bg2: #F3EDFF;
       --surf: #ffffff;
-      --card2: #f1ebfa;
-      --bdr: #e6ddf2;
+      --card2: #EDE5FF;
+      --bdr: #E4DAF7;
       --text: #2a1d45;
-      --muted: #7a6b94;
-      --lav: #b39ddb;
-      --lav2: #8e6fc9;
-      --deep: #2d1f4e;
-      --sky2: #5bb8f5;
+      --muted: #74699A;
+      --lav: #B9A3EA;
+      --lav2: #8F6FD1;
+      --deep: #4E3A9A;
+      --sky2: #7FB6EE;
       --rose2: #ec407a;
       --serif: 'Noto Serif KR', 'Playfair Display', serif;
       --sans: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0 }
     html { scroll-behavior: smooth }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; word-break: keep-all }
+    body { background: linear-gradient(180deg, var(--ci-cloud) 0%, var(--ci-mist) 40%, var(--ci-cloud) 100%); background-attachment: fixed; color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; word-break: keep-all }
     a { color: inherit; text-decoration: none }
     img { max-width: 100%; display: block }
     .wrap { max-width: 1180px; margin: 0 auto; padding-inline: 24px }
@@ -58,10 +68,12 @@
     .link-arr i { width: 26px; height: 26px; border-radius: 50%; background: var(--surf); display: grid; place-items: center; box-shadow: 0 2px 8px rgba(45, 31, 78, .1); font-style: normal }
 
     /* 헤더 */
-    header { position: sticky; top: 0; z-index: 50; background: rgba(246, 242, 251, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px) }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(247, 246, 254, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px) }
     .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px }
-    .logo { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 21px }
-    .logo i { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--sky2), var(--lav2)); display: grid; place-items: center }
+    .logo { display: flex; align-items: center; gap: 9px; font-family: 'Outfit', var(--sans); font-weight: 700; font-size: 20px; letter-spacing: 1.6px; color: var(--ci-lav) }
+    .logo img { width: 40px; height: auto }
+    .wordmark { font-family: 'Outfit', var(--sans); font-weight: 700; letter-spacing: 2px; color: var(--ci-lav) }
+    .tagline { font-family: 'Outfit', var(--sans); font-weight: 500; letter-spacing: 1.2px; color: var(--muted) }
     .nav { display: flex; gap: 28px; font-size: 14.5px; font-weight: 600; color: var(--muted) }
     .nav a:hover { color: var(--text) }
     @media (max-width: 860px) { .nav { display: none } }
@@ -79,6 +91,16 @@
     .hero-float small { display: block; font-size: 11.5px; font-weight: 800; color: #2f7d4f }
     .hero-float b { font-size: 14.5px }
     @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 28px } .hero { padding-top: 20px } }
+
+
+    /* CI 요소: 반짝임, 브랜드 모티프, 사진 톤 */
+    .hero-tag { font-size: 13px; margin-bottom: 14px }
+    .spark { width: .42em; height: .42em; fill: var(--ci-sky); vertical-align: top; margin-left: 6px; filter: drop-shadow(0 2px 4px rgba(127, 182, 238, .5)) }
+    .hero-photo::after, .gift-img::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(140deg, rgba(143, 111, 209, .38) 0%, rgba(237, 229, 255, .12) 50%, rgba(207, 231, 255, .42) 100%); mix-blend-mode: soft-light }
+    .hero-photo::before, .gift-img::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(180deg, rgba(248, 241, 255, 0) 55%, rgba(143, 111, 209, .22) 100%) }
+    .hero-photo img, .gift-img img { filter: saturate(.82) contrast(.98) brightness(1.04) }
+    .gift-check, .hero-float { z-index: 2 }
+    .motif { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto 6px }
 
     /* 숫자 카드 */
     .stats { margin-top: 34px; background: var(--surf); border-radius: 28px; padding: 30px 34px; display: grid; grid-template-columns: repeat(4, auto) 1.4fr; gap: 28px; align-items: center }
@@ -287,8 +309,8 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="/" aria-label="Bellamona 홈">
-        <i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><path d="M12 2C6 2 2 8 2 12s4 10 10 10 10-4 10-10S18 2 12 2z" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" /></svg></i>
-        Bellamona
+        <img src="/images/brand/bellamona-symbol.svg" alt="" width="40" height="30">
+        BELLAMONA
       </a>
       <nav class="nav" aria-label="주요 메뉴">
         <a href="#program">프로그램</a>
@@ -305,7 +327,8 @@
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <h1>나를 알아가는<br><em class="acc">3개월,</em> 벨라모나</h1>
+            <div class="tagline hero-tag">Record Today, Feel Better Tomorrow</div>
+            <h1>나를 알아가는<br><em class="acc">3개월,</em> 벨라모나<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 6.6 17.4 11.1 24 12 17.4 12.9 12.9 17.4 12 24 11.1 17.4 6.6 12.9 0 12 6.6 11.1 11.1 6.6 12 0Z"/></svg></h1>
             <p class="lead">버튼 몇 번이면 하루 기록이 끝나요. AI 리포트가 잘한 점과 다음 행동을 알려주고, 완주하면 필라테스, 요가, 마사지 이용권을 선물해요.</p>
             <div class="cta">
               <a class="pill pill-dark js-cta" href="/login"><span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="js-cta-text">무료로 시작하기</span></a>
@@ -624,7 +647,9 @@
 
   <footer>
     <div class="wrap">
-      <p style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text)">Bellamona</p>
+      <svg class="motif" viewBox="0 0 520 70" aria-hidden="true"><defs><linearGradient id="mw" x1="0" x2="1"><stop offset="0" stop-color="#EDE5FF" stop-opacity="0"/><stop offset=".5" stop-color="#C6B1F0"/><stop offset="1" stop-color="#CFE7FF"/></linearGradient></defs><path d="M10 58C120 58 170 30 260 30S410 22 480 12" fill="none" stroke="url(#mw)" stroke-width="6" stroke-linecap="round"/><path d="M40 62C150 64 210 42 290 40S430 30 488 20" fill="none" stroke="url(#mw)" stroke-width="2.5" stroke-linecap="round" opacity=".6"/><path d="M500 0C500.6 4.4 503.6 7.4 508 8 503.6 8.6 500.6 11.6 500 16 499.4 11.6 496.4 8.6 492 8 496.4 7.4 499.4 4.4 500 0Z" fill="#A9CDF6"/></svg>
+      <p style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px"><img src="/images/brand/bellamona-symbol.svg" alt="" width="30" height="23"><span class="wordmark" style="font-size:18px">BELLAMONA</span></p>
+      <p class="tagline" style="font-size:12.5px;margin-bottom:10px">Record Today, Feel Better Tomorrow</p>
       <p>Bellamona는 건강 습관 기록을 돕는 서비스이며, 의학적 진단과 치료를 대신하지 않아요. 건강 상태에 대한 판단은 전문가와 상담하세요.</p>
       <p><a href="/recipe" style="color:var(--lav2);font-weight:700">건강 레시피 모음 보기 →</a></p>
     </div>
