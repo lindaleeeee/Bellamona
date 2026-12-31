@@ -121,7 +121,37 @@
     @media (max-width: 600px) { section { padding-block: 60px } }
 
     /* 프로그램 */
+    /* 버튼 4번 실제 화면 */
+    #demo { padding-block: 40px 84px }
+    .demo { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 64px; align-items: center; justify-content: center; max-width: 980px; margin: 0 auto }
+    .demo-phone { position: relative; width: 100%; max-width: 300px; margin: 0 auto; border-radius: 44px; padding: 10px; background: linear-gradient(160deg, #2f2552, #4E3A9A); box-shadow: 0 34px 70px rgba(78, 58, 154, .28) }
+    .demo-phone video, .demo-phone img { display: block; width: 100%; aspect-ratio: 540 / 1168; object-fit: cover; border-radius: 35px; background: #f6f5f3 }
+    .demo-copy h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.28; letter-spacing: -.6px; margin-bottom: 14px }
+    .demo-copy > p { color: var(--muted); font-size: 15.5px; margin-bottom: 26px }
+    .demo-steps { list-style: none; display: grid; gap: 12px; padding: 0; margin: 0 }
+    .demo-steps li { display: flex; align-items: center; gap: 14px; background: var(--surf); border-radius: 18px; padding: 14px 18px; font-size: 15px }
+    .demo-steps li b { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--ci-lav); color: #fff; font-size: 14px }
+    .demo-steps li span small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 1px }
+    .demo-steps li.done { background: var(--deep); color: #fff }
+    .demo-steps li.done b { background: #fff; color: var(--deep) }
+    .demo-steps li.done small { color: rgba(255, 255, 255, .75) }
+    @media (max-width: 860px) { .demo { grid-template-columns: 1fr; gap: 36px } .demo-phone { max-width: 260px } }
+
     .svc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px }
+    .svc-main { grid-column: span 2; padding: 36px 34px 30px; background: linear-gradient(155deg, #fff 0%, var(--ci-mist) 100%); box-shadow: inset 0 0 0 1.5px var(--ci-soft) }
+    .svc-main h3 { font-size: 28px }
+    .svc-main p { font-size: 15.5px }
+    .svc-badge { align-self: flex-start; font-size: 12px; font-weight: 800; letter-spacing: .5px; padding: 5px 11px; border-radius: 99px; background: var(--ci-lav); color: #fff }
+    .svc-sub { grid-column: span 2; padding: 24px 26px 22px; gap: 10px }
+    .svc-sub h3 { font-size: 20px }
+    .svc-sub p { font-size: 13.5px }
+    .svc-sub .svc-foot { padding-top: 12px }
+    .svc-sub .svc-foot b { font-size: 21px }
+    .svc-status { font-size: 12px; font-weight: 700; color: var(--lav2); background: var(--card2); padding: 4px 10px; border-radius: 99px; margin-right: auto; margin-left: 10px }
+    .cmp tr.price td { font-weight: 700; background: #faf8ff }
+    .cmp tr.price td.pcol { background: #efe8fc; color: var(--deep) }
+    @media (max-width: 600px) { .cmp th, .cmp td { padding: 13px 12px } .cmp th:not(:first-child), .cmp td:not(:first-child) { padding-inline: 10px } }
+    .cmp tr.price td small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px }
     .svc-item { background: var(--surf); border-radius: 28px; padding: 30px 28px 26px; display: flex; flex-direction: column; gap: 14px; transition: transform .25s, box-shadow .25s }
     .svc-item:hover { transform: translateY(-4px); box-shadow: 0 22px 46px rgba(45, 31, 78, .1) }
     .svc-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center }
@@ -133,7 +163,7 @@
     .svc-foot span { font-size: 13px; color: var(--muted); font-weight: 600 }
     .svc-foot b { font-family: var(--serif); font-size: 26px; font-weight: 600 }
     .svc-foot b small { font-size: 14px; margin-left: 2px }
-    @media (max-width: 1100px) { .svc { grid-template-columns: repeat(2, 1fr) } }
+    @media (max-width: 1100px) { .svc { grid-template-columns: repeat(2, 1fr) } .svc-main, .svc-sub { grid-column: span 1 } }
     @media (max-width: 600px) { .svc { grid-template-columns: 1fr } }
     .svc-item .link-arr { margin-top: 4px; cursor: pointer; background: none; border: 0; font: inherit; padding: 0; color: var(--text) }
     .cmp-wrap { margin-top: 24px; background: var(--surf); border-radius: 24px; overflow: hidden }
@@ -351,6 +381,28 @@
       </div>
     </div>
 
+    <!-- 버튼 4번: 실제 앱 화면 -->
+    <section id="demo">
+      <div class="wrap">
+        <div class="demo">
+          <div class="demo-phone">
+            <video poster="/images/demo/checkin-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="아침 체크인을 버튼 4번으로 기록하는 실제 앱 화면"><source src="/images/demo/checkin-demo.webm" type="video/webm"><source src="/images/demo/checkin-demo.mp4" type="video/mp4"></video>
+          </div>
+          <div class="demo-copy">
+            <div class="kicker">HOW IT WORKS</div>
+            <h2>아침 기록, <em class="acc">버튼 4번</em>이면 끝</h2>
+            <p>실제 앱 화면이에요. 음식 이름을 몰라도 구간만 고르면 돼요.</p>
+            <ol class="demo-steps">
+              <li><b>1</b><span>푹 잤어요<small>어떻게 잤는지</small></span></li>
+              <li><b>2</b><span>7시간<small>몇 시간 잤는지</small></span></li>
+              <li><b>3</b><span>가볍게 · 약 300kcal<small>아침을 얼마나 먹었는지</small></span></li>
+              <li class="done"><b>4</b><span>기록하기<small>오늘 점수와 내 몸 보고서에 바로 반영돼요</small></span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3개월 프로그램 -->
     <section id="program">
       <div class="wrap">
@@ -363,37 +415,39 @@
           <a class="pill pill-light pill-sm" href="#compare"><span class="arr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>무료와 비교하기</a>
         </div>
         <div class="svc">
-          <article class="svc-item">
+          <article class="svc-item svc-main">
             <div class="svc-ic" style="background:#e8f1fd;color:#3d74a8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+            <span class="svc-badge">대표 프로그램</span>
             <h3 data-k="work">직장인 프로그램</h3>
             <p>퇴근 시간, 야근, 회식처럼 직장인의 하루를 기준으로 패턴을 읽고, 바쁜 날에도 할 수 있는 행동 하나를 골라 드려요.</p>
             <div class="svc-tags"><span>저녁 과식</span><span>야근 다음 날 운동</span><span>수면 리듬</span></div>
             <button type="button" class="link-arr js-routine"><i>→</i>하루 루틴 보기</button>
-            <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
+            <div class="svc-foot"><span>3개월</span><span class="svc-status">사전 신청 중</span><b>39,000<small>원</small></b></div>
           </article>
-          <article class="svc-item">
+          <article class="svc-item svc-main">
             <div class="svc-ic" style="background:#fde8f1;color:#b8487a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+            <span class="svc-badge">대표 프로그램</span>
             <h3 data-k="prep">임신준비 프로그램</h3>
             <p>거르지 않는 식사, 충분한 잠, 영양제처럼 꾸준함이 중요한 습관을 매일 같은 시간에 알림으로 챙겨 드려요.</p>
             <div class="svc-tags"><span>규칙적인 식사</span><span>수면 7시간</span><span>영양제 챙기기</span></div>
             <button type="button" class="link-arr js-routine"><i>→</i>하루 루틴 보기</button>
-            <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
+            <div class="svc-foot"><span>3개월</span><span class="svc-status">사전 신청 중</span><b>39,000<small>원</small></b></div>
           </article>
-          <article class="svc-item">
+          <article class="svc-item svc-sub">
             <div class="svc-ic" style="background:#fff1df;color:#b8681f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M10 9.5h3.5a4.5 4.5 0 0 1 0 9H12v2.5M10 9.5V21"/></svg></div>
             <h3 data-k="preg">출산준비 프로그램</h3>
             <p>임신 기간의 컨디션에 맞춰 끼니, 물, 잠, 가벼운 움직임을 무리 없이 챙길 수 있게 도와드려요.</p>
             <div class="svc-tags"><span>조금씩 자주 먹기</span><span>물 챙기기</span><span>편안한 잠</span></div>
             <button type="button" class="link-arr js-routine"><i>→</i>하루 루틴 보기</button>
-            <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
+            <div class="svc-foot"><span>3개월</span><span class="svc-status">사전 신청 중</span><b>39,000<small>원</small></b></div>
           </article>
-          <article class="svc-item">
+          <article class="svc-item svc-sub">
             <div class="svc-ic" style="background:#e6f6ea;color:#3f8a57"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 0 16 0"/><path d="M8 10a4 4 0 0 1 8 0"/><circle cx="12" cy="5" r="1.5"/></svg></div>
             <h3 data-k="post">출산후관리 프로그램</h3>
             <p>아기 일정에 맞춰 짧게라도 챙길 수 있는 행동을 제안해요. 체중보다 끼니와 회복을 먼저 챙겨요.</p>
             <div class="svc-tags"><span>끼니 거르지 않기</span><span>쪼개 자는 잠</span><span>가벼운 산책</span></div>
             <button type="button" class="link-arr js-routine"><i>→</i>하루 루틴 보기</button>
-            <div class="svc-foot"><span>3개월</span><b>39,000<small>원</small></b></div>
+            <div class="svc-foot"><span>3개월</span><span class="svc-status">사전 신청 중</span><b>39,000<small>원</small></b></div>
           </article>
         </div>
         <div style="display:flex;justify-content:center;margin-top:24px"><a class="pill pill-dark" href="/program"><span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>프로그램 사전 신청하기</a></div>
@@ -402,6 +456,8 @@
           <table class="cmp">
             <thead><tr><th scope="col">받는 것</th><th scope="col">무료</th><th scope="col" class="pp">프로그램</th></tr></thead>
             <tbody>
+              <tr class="price"><td>가격</td><td>0원</td><td class="pcol">39,000원<small>3개월</small></td></tr>
+              <tr class="price"><td>시작 방법</td><td>바로 시작</td><td class="pcol">사전 신청 중<small>결제 없이 신청만</small></td></tr>
               <tr><td>버튼으로 기록하기</td><td class="y">O</td><td class="y pcol">O</td></tr>
               <tr><td>오늘 점수, 못 한 이유 대시보드</td><td class="y">O</td><td class="y pcol">O</td></tr>
               <tr><td>시간 맞춰 오는 알림</td><td class="n">-</td><td class="y pcol">O</td></tr>
