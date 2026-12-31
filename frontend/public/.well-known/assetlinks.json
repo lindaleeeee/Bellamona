@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "net.bellamona.app",
+      "sha256_cert_fingerprints": [
+        "75:4B:83:6C:DF:D8:4F:61:CF:99:63:17:FB:CF:5E:6F:61:01:39:58:91:82:7C:1B:59:F4:6D:8F:D4:DD:25:FF"
+      ]
+    }
+  }
+]

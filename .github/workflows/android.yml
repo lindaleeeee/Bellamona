@@ -1,0 +1,52 @@
+# 안드로이드 앱(TWA) 빌드: android/ 폴더가 바뀌면 서명 안 된 AAB와 APK를 만들어 GitHub 릴리스에 올린다.
+# 서명은 업로드 키로 따로 한다(키는 저장소에 두지 않는다).
+name: Android build
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Build release AAB and APK
+        working-directory: android
+        run: |
+          set -o pipefail
+          gradle --no-daemon bundleRelease assembleRelease 2>&1 | tee ../build.log
+
+      - name: Publish unsigned build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-build-${GITHUB_SHA::7}"
+          cp android/app/build/outputs/bundle/release/app-release.aab bellamona-unsigned.aab
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk bellamona-unsigned.apk
+          gh release create "$TAG" bellamona-unsigned.aab bellamona-unsigned.apk build.log \
+            --prerelease --title "Android build ${GITHUB_SHA::7}" --notes "서명 전 빌드. 업로드 키로 서명한 뒤 플레이 콘솔에 올린다." --target "$GITHUB_SHA"
+
+      - name: Publish failure log
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-build-failed-${GITHUB_SHA::7}"
+          [ -f build.log ] || echo "build.log 없음" > build.log
+          gh release create "$TAG" build.log --prerelease --title "Android build FAILED ${GITHUB_SHA::7}" --notes "빌드 실패 로그" --target "$GITHUB_SHA"

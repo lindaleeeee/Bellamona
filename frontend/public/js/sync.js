@@ -591,7 +591,7 @@ async function _route(method, url, rawBody) {
       const code = uSnap.exists ? uSnap.data().friend_code : null;
       const fSnap = await _sub('friends').get();
       await Promise.all(fSnap.docs.map(d => _sub('friends', d.id).doc(me).delete().catch(() => { })));
-      for (const c of ['meals', 'workouts', 'sleep_logs', 'routine_checks', 'weights', 'periods', 'diaries', 'reports', 'profile', 'friends', 'private']) {
+      for (const c of ['meals', 'workouts', 'sleep_logs', 'routine_checks', 'weights', 'periods', 'diaries', 'reports', 'profile', 'friends', 'private', 'program_interest']) {
         await _deleteCollection(_sub(c));
       }
       if (code) await FB.db.collection('friendCodes').doc(code).delete().catch(() => { });
@@ -839,7 +839,7 @@ async function doLogout() {
 }
 
 async function doWithdraw() {
-  if (!confirm('정말 탈퇴하시겠습니까? 계정이 비활성화되며 다시 로그인하기 전까지 이용할 수 없습니다.')) return;
+  if (!confirm('정말 탈퇴하시겠습니까? 계정과 지금까지의 모든 기록(식사, 운동, 수면, 체중, 생리, 일기, 리포트)이 바로 삭제되며 되돌릴 수 없습니다.')) return;
   try {
     const res = await fetchApi(apiUrl('/api/user/withdraw'), { method: 'DELETE', credentials: 'include' });
     if (!res.ok) {

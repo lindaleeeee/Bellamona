@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개인정보처리방침 | 벨라모나</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
+  <meta name="theme-color" content="#8F6FD1">
+  <style>
+    :root { --lav: #8F6FD1; --deep: #4E3A9A; --text: #2a2440; --muted: #6d6585; --bdr: #e7e1f3; --bg: #F8F1FF }
+    * { box-sizing: border-box }
+    body { margin: 0; background: linear-gradient(180deg, #F5FAFF, var(--bg)); color: var(--text); font: 15.5px/1.75 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', sans-serif }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px }
+    a { color: var(--deep) }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--lav); font-weight: 800; letter-spacing: 1.5px; margin-bottom: 28px }
+    .brand img { width: 34px }
+    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 6px }
+    .date { color: var(--muted); font-size: 14px; margin-bottom: 28px }
+    section { background: #fff; border: 1px solid var(--bdr); border-radius: 18px; padding: 20px 22px; margin-bottom: 14px }
+    h2 { font-size: 17px; margin: 0 0 8px; color: var(--deep) }
+    ul { margin: 6px 0 0; padding-left: 20px }
+    li { margin: 3px 0 }
+    p { margin: 6px 0 }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px }
+    th, td { border: 1px solid var(--bdr); padding: 8px 10px; text-align: left; vertical-align: top }
+    th { background: #f7f3fd }
+  </style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><img src="/images/brand/bellamona-symbol.svg" alt="">BELLAMONA</a>
+  <h1>개인정보처리방침</h1>
+  <div class="date">시행일 2026년 12월 31일</div>
+
+  <section>
+    <h2>1. 처리하는 개인정보</h2>
+    <p>벨라모나(이하 "서비스")는 습관 기록과 리포트 제공에 필요한 정보만 처리합니다.</p>
+    <table>
+      <tr><th>구분</th><th>항목</th></tr>
+      <tr><td>계정</td><td>구글 계정 이름, 이메일, 프로필 사진 주소, 계정 고유번호(로그인 없이 쓰는 경우 익명 고유번호)</td></tr>
+      <tr><td>프로필</td><td>키, 체중, 목표 체중, 목표 기간, 하루 목표 칼로리, 성별, 생리 주기, 리포트 받을 시간, 영양제 목록</td></tr>
+      <tr><td>기록</td><td>식사(시간, 내용, 칼로리 구간, 혈당 수치를 직접 입력한 경우 그 값), 운동, 수면, 체중, 생리 시작일, 일기와 기분, 루틴 체크, 프로그램 사전 신청 여부</td></tr>
+      <tr><td>체형 측정</td><td>어깨, 골반 기울기 숫자(사진은 기기 안에서만 분석하며 서버로 보내거나 저장하지 않습니다)</td></tr>
+      <tr><td>친구 기능</td><td>친구 코드, 친구로 추가한 사용자 목록</td></tr>
+      <tr><td>이용 통계</td><td>어떤 종류의 기록을 저장했는지 같은 이용 이벤트(기록 내용, 숫자, 이름은 보내지 않습니다)</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. 이용 목적</h2>
+    <ul>
+      <li>하루 기록 저장과 점수, 대시보드, 달력 표시</li>
+      <li>쌓인 기록을 바탕으로 한 AI 리포트와 다음 행동 제안</li>
+      <li>친구와 점수 비교</li>
+      <li>서비스 개선을 위한 이용 통계 확인</li>
+    </ul>
+    <p>서비스는 건강 습관 기록을 돕는 서비스이며, 의학적 진단이나 치료를 하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>3. 보관 기간과 삭제</h2>
+    <p>개인정보는 회원 탈퇴 전까지 보관합니다. 앱의 마이페이지에서 회원 탈퇴를 하면 계정과 모든 기록이 바로 삭제됩니다. 자세한 방법은 <a href="/account-delete">계정 삭제 안내</a>에서 볼 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>4. 처리 위탁과 외부 서비스</h2>
+    <table>
+      <tr><th>받는 곳</th><th>내용</th></tr>
+      <tr><td>Google (Firebase)</td><td>로그인, 기록 저장</td></tr>
+      <tr><td>Google (Gemini API)</td><td>AI 리포트를 만들 때 해당 기간의 기록을 보내 분석</td></tr>
+      <tr><td>Google (Google Analytics)</td><td>이용 통계(기록 내용은 보내지 않음)</td></tr>
+      <tr><td>Vercel</td><td>웹 서비스 호스팅</td></tr>
+    </table>
+    <p>이 서비스들의 서버는 해외(미국 등)에 있을 수 있습니다. 서비스는 개인정보를 판매하거나 광고 목적으로 제3자에게 제공하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>5. 이용자의 권리</h2>
+    <p>이용자는 언제든지 앱에서 자신의 기록을 확인, 수정, 삭제할 수 있고, 회원 탈퇴로 전체 삭제를 요청할 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>6. 안전성 확보 조치</h2>
+    <p>기록은 로그인한 본인만 쓸 수 있고, 읽기 권한은 아래로 제한하며, 모든 통신은 암호화(HTTPS)됩니다.</p>
+    <ul>
+      <li>본인: 모든 기록</li>
+      <li>친구로 추가한 사용자: 이름, 아이콘, 루틴 체크(달성률, 연속 기록일)</li>
+      <li>서비스 운영자: 서비스 운영과 오류 확인을 위한 읽기 전용 접근</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. 개인정보 보호책임자</h2>
+    <p>이혜림 (벨라모나 대표)</p>
+  </section>
+
+  <section>
+    <h2>8. 변경</h2>
+    <p>이 방침이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
+  </section>
+</main>
+</body>
+</html>
